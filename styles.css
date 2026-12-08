@@ -255,7 +255,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .client-marquee-track-left {
   display: flex;
   width: max-content;
-  animation: client-marquee-left 45s linear infinite;
+  animation: client-marquee-left 65s linear infinite;
 }
 
 .client-marquee-track-right {

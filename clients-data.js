@@ -1,245 +1,267 @@
 /**
  * HANSAI SHIPPING LINE — Verified Corporate Clients & Partners Registry
- * Shared across index.html (#clients section) and clients.html (dedicated page)
+ * Card design matches horizontal numbered corporate partner strip (01..16 + Country + Official Logo + Name)
  */
 
 window.HANSAI_CLIENTS = [
   {
+    num: '01',
     id: 'pertamina',
-    name: 'PT Pertamina (Persero)',
-    shortName: 'PERTAMINA',
+    name: 'Pertamina',
+    fullName: 'PT Pertamina (Persero)',
+    country: 'INDONESIA',
     sector: 'Energy & Petrochemical',
-    corridor: 'Middle East ↔ Jakarta / Cilacap',
-    logoSvg: `<svg viewBox="0 0 48 48" class="w-9 h-9 flex-shrink-0" aria-hidden="true">
-      <polygon points="10,36 18,36 22,23 14,23" fill="#0072CE"/>
-      <polygon points="16,21 24,21 29,9 21,9" fill="#8CC63F"/>
-      <polygon points="24,22 36,22 39,12 28,12" fill="#EE1C25"/>
-      <polygon points="18,36 30,36 33,26 21,26" fill="#0072CE"/>
+    logoSvg: `<svg viewBox="0 0 180 46" class="h-10 w-auto max-w-[155px]" aria-label="Pertamina">
+      <polygon points="10,34 18,34 22,22 14,22" fill="#0072CE"/>
+      <polygon points="16,20 24,20 29,9 21,9" fill="#8CC63F"/>
+      <polygon points="24,21 35,21 38,12 27,12" fill="#EE1C25"/>
+      <polygon points="18,34 29,34 32,25 21,25" fill="#0072CE"/>
+      <text x="45" y="28" fill="#005596" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="16" letter-spacing="0.4">PERTAMINA</text>
     </svg>`
   },
   {
+    num: '02',
     id: 'astra',
-    name: 'PT Astra International Tbk',
-    shortName: 'ASTRA',
+    name: 'Astra International',
+    fullName: 'PT Astra International Tbk',
+    country: 'INDONESIA',
     sector: 'Automotive & Heavy Industry',
-    corridor: 'Japan / ASEAN ↔ Tanjung Priok',
-    logoSvg: `<svg viewBox="0 0 48 48" class="w-9 h-9 flex-shrink-0" aria-hidden="true">
-      <circle cx="24" cy="24" r="20" fill="#0054A6"/>
-      <path d="M24 9L28.5 20.5L40 24L28.5 27.5L24 39L19.5 27.5L8 24L19.5 20.5Z" fill="#FFFFFF"/>
-      <circle cx="24" cy="24" r="4" fill="#0054A6"/>
+    logoSvg: `<svg viewBox="0 0 170 46" class="h-10 w-auto max-w-[150px]" aria-label="Astra International">
+      <circle cx="24" cy="23" r="14" fill="#0054A6"/>
+      <path d="M24 12L27 20L35 23L27 26L24 34L21 26L13 23L21 20Z" fill="#FFFFFF"/>
+      <circle cx="24" cy="23" r="2.6" fill="#0054A6"/>
+      <text x="46" y="29" fill="#0054A6" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="19" letter-spacing="1.2">ASTRA</text>
     </svg>`
   },
   {
+    num: '03',
     id: 'pelindo',
-    name: 'PT Pelabuhan Indonesia (Persero)',
-    shortName: 'PELINDO',
+    name: 'Pelindo',
+    fullName: 'PT Pelabuhan Indonesia (Persero)',
+    country: 'INDONESIA',
     sector: 'Ports & Maritime Infrastructure',
-    corridor: 'Tanjung Priok • Surabaya • Makassar',
-    logoSvg: `<svg viewBox="0 0 48 48" class="w-9 h-9 flex-shrink-0" aria-hidden="true">
-      <rect x="4" y="4" width="40" height="40" rx="10" fill="#004B8D"/>
-      <path d="M11 29C15 24 21 24 25 29C29 34 34 34 38 29" stroke="#00B5E2" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-      <path d="M11 21C15 16 21 16 25 21C29 26 34 26 38 21" stroke="#FFFFFF" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    logoSvg: `<svg viewBox="0 0 175 46" class="h-10 w-auto max-w-[155px]" aria-label="Pelindo">
+      <rect x="8" y="8" width="30" height="30" rx="7" fill="#004B8D"/>
+      <path d="M13 27C16 23 20 23 23 27C26 31 30 31 33 27" stroke="#00B5E2" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+      <path d="M13 20C16 16 20 16 23 20C26 24 30 24 33 20" stroke="#FFFFFF" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+      <text x="46" y="29" fill="#004B8D" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="18" letter-spacing="0.8">PELINDO</text>
     </svg>`
   },
   {
+    num: '04',
     id: 'unilever',
-    name: 'PT Unilever Indonesia Tbk',
-    shortName: 'Unilever',
+    name: 'Unilever Indonesia',
+    fullName: 'PT Unilever Indonesia Tbk',
+    country: 'UNITED KINGDOM',
     sector: 'FMCG & Consumer Goods',
-    corridor: 'Rotterdam ↔ Cikarang / Surabaya',
-    logoSvg: `<svg viewBox="0 0 48 48" class="w-9 h-9 flex-shrink-0" aria-hidden="true">
-      <path d="M13 10C11 10 10 11.5 10 13.5V25C10 33.5 16 39 24 39C32 39 38 33.5 38 25V13.5C38 11.5 37 10 35 10C33 10 32 11.5 32 13.5V25C32 29.8 28.6 33 24 33C19.4 33 16 29.8 16 25V13.5C16 11.5 15 10 13 10Z" fill="#1F36C7"/>
-      <circle cx="13" cy="14" r="1.4" fill="#FFFFFF"/>
-      <circle cx="35" cy="14" r="1.4" fill="#FFFFFF"/>
-      <circle cx="24" cy="36" r="1.5" fill="#FFFFFF"/>
-      <circle cx="17" cy="33" r="1.3" fill="#FFFFFF"/>
-      <circle cx="31" cy="33" r="1.3" fill="#FFFFFF"/>
+    logoSvg: `<svg viewBox="0 0 175 46" class="h-10 w-auto max-w-[155px]" aria-label="Unilever">
+      <path d="M16 11C14.5 11 13.5 12 13.5 13.5V24C13.5 31 18 35.5 24 35.5C30 35.5 34.5 31 34.5 24V13.5C34.5 12 33.5 11 32 11C30.5 11 29.5 12 29.5 13.5V24C29.5 27.8 27.2 30.5 24 30.5C20.8 30.5 18.5 27.8 18.5 24V13.5C18.5 12 17.5 11 16 11Z" fill="#1F36C7"/>
+      <circle cx="16" cy="14" r="1.1" fill="#FFFFFF"/>
+      <circle cx="32" cy="14" r="1.1" fill="#FFFFFF"/>
+      <circle cx="24" cy="33" r="1.2" fill="#FFFFFF"/>
+      <text x="43" y="29" fill="#1F36C7" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="19" letter-spacing="-0.3">Unilever</text>
     </svg>`
   },
   {
+    num: '05',
     id: 'indofood',
-    name: 'PT Indofood Sukses Makmur Tbk',
-    shortName: 'Indofood',
+    name: 'Indofood',
+    fullName: 'PT Indofood Sukses Makmur Tbk',
+    country: 'INDONESIA',
     sector: 'Food & Agribusiness',
-    corridor: 'Jakarta ↔ Singapore / Middle East / Europe',
-    logoSvg: `<svg viewBox="0 0 48 48" class="w-9 h-9 flex-shrink-0" aria-hidden="true">
-      <rect x="4" y="10" width="40" height="28" rx="8" fill="#0B2E6B"/>
-      <path d="M10 31C16 25 32 25 38 31" stroke="#E31837" stroke-width="3.2" fill="none" stroke-linecap="round"/>
-      <text x="24" y="24" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-weight="800" font-size="11">IF</text>
+    logoSvg: `<svg viewBox="0 0 170 46" class="h-10 w-auto max-w-[150px]" aria-label="Indofood">
+      <rect x="8" y="9" width="154" height="28" rx="6" fill="#0B2E6B"/>
+      <path d="M16 31C42 26 128 26 154 31" stroke="#E31837" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <text x="85" y="26.5" text-anchor="middle" fill="#FFFFFF" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="17" letter-spacing="0.4">Indofood</text>
     </svg>`
   },
   {
+    num: '06',
     id: 'toyota',
-    name: 'PT Toyota Motor Manufacturing Indonesia',
-    shortName: 'TOYOTA',
+    name: 'Toyota Motor',
+    fullName: 'PT Toyota Motor Manufacturing Indonesia',
+    country: 'JAPAN',
     sector: 'Automotive & Heavy Industry',
-    corridor: 'Nagoya / Laem Chabang ↔ Jakarta',
-    logoSvg: `<svg viewBox="0 0 48 48" class="w-9 h-9 flex-shrink-0" aria-hidden="true">
-      <ellipse cx="24" cy="24" rx="19" ry="13" fill="none" stroke="#EB0A1E" stroke-width="2.8"/>
-      <ellipse cx="24" cy="24" rx="5.5" ry="12.5" fill="none" stroke="#EB0A1E" stroke-width="2.5"/>
-      <ellipse cx="24" cy="18.5" rx="12.5" ry="4.5" fill="none" stroke="#EB0A1E" stroke-width="2.5"/>
+    logoSvg: `<svg viewBox="0 0 175 46" class="h-10 w-auto max-w-[155px]" aria-label="Toyota">
+      <ellipse cx="27" cy="23" rx="16" ry="11" fill="none" stroke="#EB0A1E" stroke-width="2.3"/>
+      <ellipse cx="27" cy="23" rx="4.6" ry="10.5" fill="none" stroke="#EB0A1E" stroke-width="2.1"/>
+      <ellipse cx="27" cy="18.2" rx="10.5" ry="3.8" fill="none" stroke="#EB0A1E" stroke-width="2.1"/>
+      <text x="51" y="29" fill="#111827" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="18" letter-spacing="1.4">TOYOTA</text>
     </svg>`
   },
   {
+    num: '07',
     id: 'samsung',
-    name: 'Samsung Electronics Co., Ltd.',
-    shortName: 'SAMSUNG',
+    name: 'Samsung Electronics',
+    fullName: 'Samsung Electronics Co., Ltd.',
+    country: 'SOUTH KOREA',
     sector: 'Electronics & High-Tech',
-    corridor: 'Busan / Incheon ↔ Jakarta / Rotterdam',
-    logoSvg: `<svg viewBox="0 0 64 36" class="w-12 h-8 flex-shrink-0" aria-hidden="true">
-      <ellipse cx="32" cy="18" rx="28" ry="13" transform="rotate(-10 32 18)" fill="#1428A0"/>
-      <text x="32" y="21.5" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-weight="800" font-size="9.5" letter-spacing="0.8">SAMSUNG</text>
+    logoSvg: `<svg viewBox="0 0 170 46" class="h-10 w-auto max-w-[150px]" aria-label="Samsung">
+      <ellipse cx="85" cy="23" rx="66" ry="16" transform="rotate(-7 85 23)" fill="#1428A0"/>
+      <text x="85" y="28.5" text-anchor="middle" fill="#FFFFFF" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="16" letter-spacing="2">SAMSUNG</text>
     </svg>`
   },
   {
+    num: '08',
     id: 'lg',
-    name: 'LG Electronics Inc.',
-    shortName: 'LG',
+    name: 'LG Electronics',
+    fullName: 'LG Electronics Inc.',
+    country: 'SOUTH KOREA',
     sector: 'Electronics & High-Tech',
-    corridor: 'Busan ↔ Cikarang / Bekasi',
-    logoSvg: `<svg viewBox="0 0 48 48" class="w-9 h-9 flex-shrink-0" aria-hidden="true">
-      <circle cx="24" cy="24" r="19" fill="#A50034"/>
-      <path d="M24 10A14 14 0 1 0 38 24H27" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
-      <path d="M22 16V27H27" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-      <circle cx="18" cy="18.5" r="2" fill="#FFFFFF"/>
+    logoSvg: `<svg viewBox="0 0 140 46" class="h-10 w-auto max-w-[130px]" aria-label="LG">
+      <circle cx="34" cy="23" r="15" fill="#A50034"/>
+      <path d="M34 12A11 11 0 1 0 45 23H36.5" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M32.5 16.5V25.5H36.5" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="29.5" cy="18.5" r="1.5" fill="#FFFFFF"/>
+      <text x="58" y="30" fill="#4B5563" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="22" letter-spacing="0.5">LG</text>
     </svg>`
   },
   {
+    num: '09',
     id: 'honda',
-    name: 'PT Honda Prospect Motor',
-    shortName: 'HONDA',
+    name: 'Honda Motor',
+    fullName: 'PT Honda Prospect Motor',
+    country: 'JAPAN',
     sector: 'Automotive & Heavy Industry',
-    corridor: 'Tokyo / Bangkok ↔ Karawang / Jakarta',
-    logoSvg: `<svg viewBox="0 0 48 48" class="w-9 h-9 flex-shrink-0" aria-hidden="true">
-      <rect x="7" y="9" width="34" height="30" rx="7" fill="none" stroke="#CC0000" stroke-width="2.8"/>
-      <path d="M15 14L17 34M33 14L31 34M16.2 24.5H31.8" stroke="#CC0000" stroke-width="3.2" stroke-linecap="round"/>
+    logoSvg: `<svg viewBox="0 0 170 46" class="h-10 w-auto max-w-[150px]" aria-label="Honda">
+      <rect x="10" y="9" width="28" height="26" rx="5" fill="none" stroke="#CC0000" stroke-width="2.4"/>
+      <path d="M16.5 13L18 31M31.5 13L30 31M17.5 22H30.5" stroke="#CC0000" stroke-width="2.6" stroke-linecap="round"/>
+      <text x="47" y="29" fill="#CC0000" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="18" letter-spacing="1.4">HONDA</text>
     </svg>`
   },
   {
+    num: '10',
     id: 'mayora',
-    name: 'PT Mayora Indah Tbk',
-    shortName: 'MAYORA',
+    name: 'Mayora Indah',
+    fullName: 'PT Mayora Indah Tbk',
+    country: 'INDONESIA',
     sector: 'Food & Agribusiness',
-    corridor: 'Jakarta ↔ Manila / Shanghai / Dubai',
-    logoSvg: `<svg viewBox="0 0 48 48" class="w-9 h-9 flex-shrink-0" aria-hidden="true">
-      <rect x="5" y="10" width="38" height="28" rx="8" fill="#C8102E"/>
-      <path d="M12 31V17L24 26L36 17V31" fill="none" stroke="#FFD100" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    logoSvg: `<svg viewBox="0 0 170 46" class="h-10 w-auto max-w-[150px]" aria-label="Mayora">
+      <rect x="8" y="10" width="32" height="26" rx="6" fill="#C8102E"/>
+      <path d="M14 29V17L24 24.5L34 17V29" fill="none" stroke="#FFD100" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="48" y="29" fill="#C8102E" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="17.5" letter-spacing="1">MAYORA</text>
     </svg>`
   },
   {
+    num: '11',
     id: 'krakatau',
-    name: 'PT Krakatau Steel (Persero) Tbk',
-    shortName: 'KRAKATAU STEEL',
+    name: 'Krakatau Steel',
+    fullName: 'PT Krakatau Steel (Persero) Tbk',
+    country: 'INDONESIA',
     sector: 'Steel & Industrial Materials',
-    corridor: 'Cigading Port ↔ ASEAN / East Asia',
-    logoSvg: `<svg viewBox="0 0 48 48" class="w-9 h-9 flex-shrink-0" aria-hidden="true">
-      <polygon points="24,5 43,24 24,43 5,24" fill="#004B87"/>
-      <polygon points="24,11 37,24 24,37 11,24" fill="#FFFFFF"/>
-      <polygon points="24,16 32,24 24,32 16,24" fill="#E31837"/>
+    logoSvg: `<svg viewBox="0 0 190 46" class="h-10 w-auto max-w-[165px]" aria-label="Krakatau Steel">
+      <polygon points="22,7 37,23 22,39 7,23" fill="#004B87"/>
+      <polygon points="22,12 32,23 22,34 12,23" fill="#FFFFFF"/>
+      <polygon points="22,16 28,23 22,30 16,23" fill="#E31837"/>
+      <text x="45" y="21" fill="#004B87" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="13.5" letter-spacing="0.8">KRAKATAU</text>
+      <text x="45" y="34" fill="#E31837" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="12" letter-spacing="2.2">STEEL</text>
     </svg>`
   },
   {
+    num: '12',
     id: 'sig',
-    name: 'PT Semen Indonesia (Persero) Tbk',
-    shortName: 'SIG',
+    name: 'Semen Indonesia',
+    fullName: 'PT Semen Indonesia (Persero) Tbk',
+    country: 'INDONESIA',
     sector: 'Steel & Industrial Materials',
-    corridor: 'Tuban / Gresik ↔ Domestic & Export Ports',
-    logoSvg: `<svg viewBox="0 0 48 48" class="w-9 h-9 flex-shrink-0" aria-hidden="true">
-      <polygon points="8,16 24,7 40,16 40,32 24,41 8,32" fill="#D71920"/>
-      <text x="24" y="28" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-weight="800" font-size="12" letter-spacing="0.5">SIG</text>
+    logoSvg: `<svg viewBox="0 0 140 46" class="h-10 w-auto max-w-[130px]" aria-label="SIG Semen Indonesia">
+      <polygon points="12,15 26,7 40,15 40,31 26,39 12,31" fill="#D71920"/>
+      <path d="M18 22H34M18 27H30" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+      <text x="50" y="31" fill="#1F2937" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="24" letter-spacing="1.5">SIG</text>
     </svg>`
   },
   {
+    num: '13',
     id: 'nestle',
-    name: 'PT Nestlé Indonesia',
-    shortName: 'Nestlé',
+    name: 'Nestlé Indonesia',
+    fullName: 'PT Nestlé Indonesia',
+    country: 'SWITZERLAND',
     sector: 'Food & Agribusiness',
-    corridor: 'Zurich / Rotterdam ↔ Panjang / Surabaya',
-    logoSvg: `<svg viewBox="0 0 48 48" class="w-9 h-9 flex-shrink-0" aria-hidden="true">
-      <circle cx="24" cy="24" r="19" fill="#004C97"/>
-      <path d="M13 30C17 34 31 34 35 30" stroke="#FFFFFF" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-      <circle cx="20" cy="22" r="2.5" fill="#FFFFFF"/>
-      <circle cx="27" cy="22" r="2.5" fill="#FFFFFF"/>
-      <path d="M16 17C20 13 28 13 32 17" stroke="#93C5FD" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    logoSvg: `<svg viewBox="0 0 165 46" class="h-10 w-auto max-w-[145px]" aria-label="Nestle">
+      <circle cx="24" cy="23" r="14" fill="#004C97"/>
+      <path d="M15 28C18.5 31 29.5 31 33 28" stroke="#FFFFFF" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <circle cx="21" cy="21" r="2" fill="#FFFFFF"/>
+      <circle cx="27" cy="21" r="2" fill="#FFFFFF"/>
+      <text x="46" y="29" fill="#004C97" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="20" letter-spacing="-0.2">Nestlé</text>
     </svg>`
   },
   {
+    num: '14',
     id: 'shell',
     name: 'Shell Indonesia',
-    shortName: 'SHELL',
+    fullName: 'Shell Indonesia',
+    country: 'NETHERLANDS',
     sector: 'Energy & Petrochemical',
-    corridor: 'Singapore / Jurong ↔ Marunda / Gresik',
-    logoSvg: `<svg viewBox="0 0 48 48" class="w-9 h-9 flex-shrink-0" aria-hidden="true">
-      <path d="M24 7C14 7 7 15 7 25C7 31 11 36 16 39H32C37 36 41 31 41 25C41 15 34 7 24 7Z" fill="#FBCE07" stroke="#DD1D21" stroke-width="3"/>
-      <line x1="24" y1="10" x2="24" y2="37" stroke="#DD1D21" stroke-width="2"/>
-      <line x1="15" y1="14" x2="20" y2="37" stroke="#DD1D21" stroke-width="2"/>
-      <line x1="33" y1="14" x2="28" y2="37" stroke="#DD1D21" stroke-width="2"/>
+    logoSvg: `<svg viewBox="0 0 155 46" class="h-10 w-auto max-w-[140px]" aria-label="Shell">
+      <path d="M25 9C16.5 9 11 15.5 11 24C11 29.5 14 33.5 18 36H32C36 33.5 39 29.5 39 24C39 15.5 33.5 9 25 9Z" fill="#FBCE07" stroke="#DD1D21" stroke-width="2.6"/>
+      <line x1="25" y1="12" x2="25" y2="34" stroke="#DD1D21" stroke-width="1.8"/>
+      <line x1="17" y1="15" x2="21" y2="34" stroke="#DD1D21" stroke-width="1.8"/>
+      <line x1="33" y1="15" x2="29" y2="34" stroke="#DD1D21" stroke-width="1.8"/>
+      <text x="48" y="30" fill="#DD1D21" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="20">Shell</text>
     </svg>`
   },
   {
+    num: '15',
     id: 'schneider',
-    name: 'PT Schneider Electric Indonesia',
-    shortName: 'Schneider',
+    name: 'Schneider Electric',
+    fullName: 'PT Schneider Electric Indonesia',
+    country: 'FRANCE',
     sector: 'Electronics & High-Tech',
-    corridor: 'Batam / Singapore ↔ European Hubs',
-    logoSvg: `<svg viewBox="0 0 48 48" class="w-9 h-9 flex-shrink-0" aria-hidden="true">
-      <rect x="6" y="10" width="36" height="28" rx="7" fill="#3DCD58"/>
-      <path d="M16 29C16 24 20 20 26 20H32V25H26C23 25 21 27 21 29Z" fill="#FFFFFF"/>
-      <circle cx="30" cy="16" r="2.5" fill="#FFFFFF"/>
+    logoSvg: `<svg viewBox="0 0 185 46" class="h-10 w-auto max-w-[160px]" aria-label="Schneider Electric">
+      <rect x="8" y="10" width="28" height="26" rx="6" fill="#3DCD58"/>
+      <path d="M15 28C15 24 18 20.5 23 20.5H28.5V24.5H23C20.5 24.5 19 26 19 28Z" fill="#FFFFFF"/>
+      <circle cx="27" cy="15.5" r="2" fill="#FFFFFF"/>
+      <text x="44" y="22" fill="#3DCD58" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="14.5">Schneider</text>
+      <text x="44" y="34" fill="#6B7280" font-family="'Plus Jakarta Sans', sans-serif" font-weight="600" font-size="11">Electric</text>
     </svg>`
   },
   {
+    num: '16',
     id: 'panasonic',
-    name: 'PT Panasonic Manufacturing Indonesia',
-    shortName: 'Panasonic',
+    name: 'Panasonic',
+    fullName: 'PT Panasonic Manufacturing Indonesia',
+    country: 'JAPAN',
     sector: 'Electronics & High-Tech',
-    corridor: 'Osaka / Kobe ↔ Tanjung Priok',
-    logoSvg: `<svg viewBox="0 0 64 36" class="w-12 h-8 flex-shrink-0" aria-hidden="true">
-      <rect x="4" y="6" width="56" height="24" rx="6" fill="#0F58A8"/>
-      <text x="32" y="21.5" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-weight="800" font-size="8.5" letter-spacing="0.4">Panasonic</text>
+    logoSvg: `<svg viewBox="0 0 175 46" class="h-10 w-auto max-w-[155px]" aria-label="Panasonic">
+      <text x="87" y="29" text-anchor="middle" fill="#0F58A8" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="20" letter-spacing="0.3">Panasonic</text>
     </svg>`
   }
 ];
 
-window.createHansaiClientCard = function (client, compact) {
-  if (compact) {
-    return `
-      <div class="flex items-center space-x-3.5 px-5 py-3.5 rounded-2xl bg-white border border-gray-200/90 shadow-sm hover:border-[#06345B]/40 hover:shadow-md transition-all duration-200 min-w-[260px] sm:min-w-[290px] flex-shrink-0">
-        <div class="w-12 h-12 rounded-xl bg-[#F4F5F6] border border-gray-100 flex items-center justify-center p-1.5 flex-shrink-0">
-          ${client.logoSvg}
-        </div>
-        <div class="min-w-0">
-          <div class="text-sm font-bold text-[#032746] truncate">${client.name}</div>
-          <div class="text-[11px] font-mono text-gray-500 truncate mt-0.5">${client.sector}</div>
-        </div>
-      </div>
-    `;
-  }
+window.createHansaiClientCard = function (client, isMarquee) {
+  const cardClass = isMarquee
+    ? 'w-[220px] sm:w-[240px] flex-shrink-0 bg-white border-r border-gray-200/80 hover:bg-slate-50/70 transition-colors flex flex-col justify-between'
+    : 'bg-white border border-gray-200/90 rounded-2xl hover:border-[#06345B]/40 hover:shadow-editorial-card transition-all flex flex-col justify-between';
 
   return `
-    <article data-sector="${client.sector}"
-      class="bg-white rounded-3xl border border-gray-200 p-6 shadow-editorial-card hover:shadow-editorial-hover hover:border-[#06345B]/30 transition-all duration-300 flex flex-col justify-between space-y-5">
-      <div class="flex items-start space-x-4">
-        <div class="w-14 h-14 rounded-2xl bg-[#F4F5F6] border border-gray-200/70 flex items-center justify-center p-2 flex-shrink-0">
-          ${client.logoSvg}
-        </div>
-        <div class="min-w-0">
-          <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-[#0084FF]">${client.sector}</span>
-          <h3 class="text-base sm:text-lg font-extrabold text-[#032746] leading-snug mt-0.5">${client.name}</h3>
-        </div>
+    <div data-sector="${client.sector}" class="${cardClass}" title="${client.fullName}">
+      <div class="flex items-center justify-between px-5 pt-4">
+        <span class="text-[11px] font-mono font-semibold text-emerald-700">${client.num}</span>
+        <span class="text-[10px] font-mono tracking-wider text-gray-400 uppercase">${client.country}</span>
       </div>
-      <div class="pt-4 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500 font-mono">
-        <span class="truncate">${client.corridor}</span>
-        <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-semibold flex-shrink-0 ml-2">Active Partner</span>
+
+      <div class="h-24 flex items-center justify-center px-5 py-3">
+        ${client.logoSvg}
       </div>
-    </article>
+
+      <div class="mx-5 border-t border-gray-100"></div>
+
+      <div class="px-4 py-3.5 text-center">
+        <div class="text-[13px] font-bold text-[#1A232E] truncate">${client.name}</div>
+      </div>
+    </div>
   `;
 };
 
 window.renderHansaiClientMarquee = function (row1Id, row2Id) {
   const row1 = document.getElementById(row1Id);
   const row2 = document.getElementById(row2Id);
-  if (!row1 && !row2) return;
+
+  if (row1 && !row2) {
+    const cards = window.HANSAI_CLIENTS.map((c) => window.createHansaiClientCard(c, true)).join('');
+    row1.innerHTML = cards + cards;
+    return;
+  }
 
   const half = Math.ceil(window.HANSAI_CLIENTS.length / 2);
   const firstHalf = window.HANSAI_CLIENTS.slice(0, half);

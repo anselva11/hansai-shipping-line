@@ -1263,6 +1263,6 @@ function initLiveTelemetrySimulation() {
    ========================================================================== */
 function initClientsMarquee() {
   if (typeof window.renderHansaiClientMarquee === 'function') {
-    window.renderHansaiClientMarquee('index-clients-row-1', 'index-clients-row-2');
+    window.renderHansaiClientMarquee('index-clients-row-1');
   }
 }

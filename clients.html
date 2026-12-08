@@ -192,24 +192,21 @@
 
 
   <!-- ====================================================================
-       SECTION 3 — MOVING CLIENT LOGO MARQUEE SHOWCASE
+       SECTION 3 — MOVING CLIENT LOGO STRIP (Reference Match)
        ==================================================================== -->
-  <section class="py-12 bg-white border-b border-gray-200/80 overflow-hidden">
+  <section class="py-10 bg-white border-b border-gray-200/80 overflow-hidden">
     <div class="max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-16 mb-6 flex items-center justify-between">
       <div class="text-xs font-mono font-bold uppercase tracking-wider text-[#06345B]">
-        LIVE PARTNER SHOWCASE • 16 VERIFIED ENTERPRISES
+        HANSAI CLIENT ROSTER • 16 VERIFIED ENTERPRISES
       </div>
       <div class="text-xs font-mono text-gray-400 hidden sm:block">
         Arahkan kursor pada logo untuk menjeda
       </div>
     </div>
 
-    <div class="space-y-4">
-      <div class="client-marquee-mask overflow-hidden py-1">
-        <div id="clients-marquee-row-1" class="client-marquee-track-left gap-4"></div>
-      </div>
-      <div class="client-marquee-mask overflow-hidden py-1">
-        <div id="clients-marquee-row-2" class="client-marquee-track-right gap-4"></div>
+    <div class="max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-16">
+      <div class="bg-white border border-gray-200 rounded-2xl overflow-hidden client-marquee-mask shadow-sm">
+        <div id="clients-marquee-row-1" class="client-marquee-track-left"></div>
       </div>
     </div>
   </section>
@@ -255,7 +252,7 @@
         </div>
       </div>
 
-      <div id="clients-directory-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div id="clients-directory-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         <!-- Populated from clients-data.js -->
       </div>
 
@@ -418,9 +415,9 @@
       });
     }
 
-    // Populate Marquee Rows
+    // Populate Single Continuous Strip
     if (window.renderHansaiClientMarquee) {
-      window.renderHansaiClientMarquee('clients-marquee-row-1', 'clients-marquee-row-2');
+      window.renderHansaiClientMarquee('clients-marquee-row-1');
     }
 
     // Populate Full Directory Grid + Sector Filtering
