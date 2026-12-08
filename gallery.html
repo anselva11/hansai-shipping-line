@@ -209,19 +209,23 @@
         <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Gallery category filter">
           <button type="button" data-filter="all"
             class="filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-gray-300 bg-white text-gray-700 hover:border-[#032746] transition-colors">
-            All Operations (3)
+            All Operations (14)
           </button>
-          <button type="button" data-filter="trucking"
+          <button type="button" data-filter="port"
             class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-gray-300 bg-white text-gray-700 hover:border-[#032746] transition-colors">
-            Inland Trucking
+            Ocean &amp; Port (6)
           </button>
           <button type="button" data-filter="container"
             class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-gray-300 bg-white text-gray-700 hover:border-[#032746] transition-colors">
-            Container Fleet
+            Container Fleet (3)
+          </button>
+          <button type="button" data-filter="inland"
+            class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-gray-300 bg-white text-gray-700 hover:border-[#032746] transition-colors">
+            Inland &amp; Rail (3)
           </button>
           <button type="button" data-filter="depot"
             class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-gray-300 bg-white text-gray-700 hover:border-[#032746] transition-colors">
-            Depot &amp; Yard
+            Depot &amp; Warehouse (2)
           </button>
         </div>
 
@@ -242,139 +246,7 @@
     <div class="max-w-[1400px] mx-auto space-y-12">
 
       <div id="gallery-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-
-        <!-- Item 1: Truck.jpeg -->
-        <article data-category="trucking"
-          class="gallery-card bg-white rounded-3xl border border-gray-200 overflow-hidden shadow-editorial-card flex flex-col justify-between">
-          <div>
-            <div class="gallery-media relative h-72 sm:h-80 w-full overflow-hidden bg-gray-100 cursor-pointer group"
-              data-lightbox-index="0">
-              <img src="Assets/Truck.jpeg" alt="HANSAI SHIPPING LINE Inland Container Trucking Fleet"
-                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-              <div class="absolute top-4 right-4 z-10">
-                <span class="w-9 h-9 rounded-full bg-white/90 text-[#032746] flex items-center justify-center shadow-md group-hover:bg-[#0084FF] group-hover:text-white transition-colors">
-                  <i data-lucide="zoom-in" class="w-4 h-4"></i>
-                </span>
-              </div>
-              <div class="absolute bottom-4 left-4 right-4 z-10 flex items-center justify-between text-white">
-                <span class="text-[11px] font-mono uppercase bg-[#032746]/85 backdrop-blur-md px-3 py-1 rounded-full border border-white/20">
-                  Inland Trucking
-                </span>
-                <span class="text-[11px] font-mono text-white/90">UNIT 40FT CHASSIS</span>
-              </div>
-            </div>
-
-            <div class="p-6 sm:p-7">
-              <div class="text-xs font-mono font-bold text-[#0084FF] uppercase tracking-wider mb-1.5">
-                INTERMODAL LOGISTICS &amp; DISPATCH
-              </div>
-              <h2 class="text-xl font-extrabold text-[#032746] mb-2.5">
-                Armada Trucking Kontainer HANSAI
-              </h2>
-              <p class="text-gray-600 text-sm leading-relaxed">
-                Operasional angkutan darat intermodal menggunakan unit tractor head dan chassis kontainer 40ft HANSAI SHIPPING LINE di area gudang dan loading dock untuk memastikan kelancaran distribusi kargo door-to-port.
-              </p>
-            </div>
-          </div>
-
-          <div class="px-6 sm:px-7 pb-6 pt-4 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500 font-mono">
-            <span>SPEC: 45G1 / 40FT CONTAINER</span>
-            <button type="button" data-lightbox-index="0"
-              class="text-[#06345B] font-bold hover:text-[#0084FF] inline-flex items-center space-x-1 transition-colors">
-              <span>View Photo</span>
-              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-            </button>
-          </div>
-        </article>
-
-        <!-- Item 2: Container 1.jpeg -->
-        <article data-category="container"
-          class="gallery-card bg-white rounded-3xl border border-gray-200 overflow-hidden shadow-editorial-card flex flex-col justify-between">
-          <div>
-            <div class="gallery-media relative h-72 sm:h-80 w-full overflow-hidden bg-gray-100 cursor-pointer group"
-              data-lightbox-index="1">
-              <img src="Assets/Container 1.jpeg" alt="HANSAI SHIPPING LINE 40ft High Cube Container HSIL 482103"
-                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-              <div class="absolute top-4 right-4 z-10">
-                <span class="w-9 h-9 rounded-full bg-white/90 text-[#032746] flex items-center justify-center shadow-md group-hover:bg-[#0084FF] group-hover:text-white transition-colors">
-                  <i data-lucide="zoom-in" class="w-4 h-4"></i>
-                </span>
-              </div>
-              <div class="absolute bottom-4 left-4 right-4 z-10 flex items-center justify-between text-white">
-                <span class="text-[11px] font-mono uppercase bg-[#06345B]/85 backdrop-blur-md px-3 py-1 rounded-full border border-white/20">
-                  Container Fleet
-                </span>
-                <span class="text-[11px] font-mono text-white/90">HSIL 482103 4</span>
-              </div>
-            </div>
-
-            <div class="p-6 sm:p-7">
-              <div class="text-xs font-mono font-bold text-[#0084FF] uppercase tracking-wider mb-1.5">
-                PORT TERMINAL &amp; ISO CONTAINER
-              </div>
-              <h2 class="text-xl font-extrabold text-[#032746] mb-2.5">
-                Unit Kontainer 40ft High Cube
-              </h2>
-              <p class="text-gray-600 text-sm leading-relaxed">
-                Kontainer standar internasional ISO 45G1 milik HANSAI SHIPPING LINE di terminal peti kemas pelabuhan utama dengan dukungan crane gantry siap muat untuk pengiriman kargo ekspor dan impor lintas benua.
-              </p>
-            </div>
-          </div>
-
-          <div class="px-6 sm:px-7 pb-6 pt-4 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500 font-mono">
-            <span>ISO CODE: 45G1 • DRY CARGO</span>
-            <button type="button" data-lightbox-index="1"
-              class="text-[#06345B] font-bold hover:text-[#0084FF] inline-flex items-center space-x-1 transition-colors">
-              <span>View Photo</span>
-              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-            </button>
-          </div>
-        </article>
-
-        <!-- Item 3: container2.jpeg -->
-        <article data-category="depot"
-          class="gallery-card bg-white rounded-3xl border border-gray-200 overflow-hidden shadow-editorial-card flex flex-col justify-between">
-          <div>
-            <div class="gallery-media relative h-72 sm:h-80 w-full overflow-hidden bg-gray-100 cursor-pointer group"
-              data-lightbox-index="2">
-              <img src="Assets/container2.jpeg" alt="HANSAI SHIPPING LINE Container Depot and Staging Yard"
-                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-              <div class="absolute top-4 right-4 z-10">
-                <span class="w-9 h-9 rounded-full bg-white/90 text-[#032746] flex items-center justify-center shadow-md group-hover:bg-[#0084FF] group-hover:text-white transition-colors">
-                  <i data-lucide="zoom-in" class="w-4 h-4"></i>
-                </span>
-              </div>
-              <div class="absolute bottom-4 left-4 right-4 z-10 flex items-center justify-between text-white">
-                <span class="text-[11px] font-mono uppercase bg-[#0084FF]/90 backdrop-blur-md px-3 py-1 rounded-full border border-white/20">
-                  Depot &amp; Yard
-                </span>
-                <span class="text-[11px] font-mono text-white/90">STAGING AREA</span>
-              </div>
-            </div>
-
-            <div class="p-6 sm:p-7">
-              <div class="text-xs font-mono font-bold text-[#0084FF] uppercase tracking-wider mb-1.5">
-                DEPOT MANAGEMENT &amp; STORAGE
-              </div>
-              <h2 class="text-xl font-extrabold text-[#032746] mb-2.5">
-                Depo Kontainer &amp; Area Staging
-              </h2>
-              <p class="text-gray-600 text-sm leading-relaxed">
-                Penataan unit peti kemas HANSAI SHIPPING LINE di area depo terpadu untuk inspeksi pra-perjalanan, perawatan kontainer berkala, dan kesiapan alokasi unit bagi kebutuhan pengiriman pelanggan.
-              </p>
-            </div>
-          </div>
-
-          <div class="px-6 sm:px-7 pb-6 pt-4 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500 font-mono">
-            <span>STATUS: READY FOR DISPATCH</span>
-            <button type="button" data-lightbox-index="2"
-              class="text-[#06345B] font-bold hover:text-[#0084FF] inline-flex items-center space-x-1 transition-colors">
-              <span>View Photo</span>
-              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-            </button>
-          </div>
-        </article>
-
+        <!-- Populated from galleryItems -->
       </div>
 
     </div>
@@ -588,52 +460,265 @@
       });
     }
 
-    // Category Filtering
-    const filterButtons = document.querySelectorAll('.filter-btn');
-    const galleryCards = document.querySelectorAll('#gallery-grid article');
-
-    filterButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const filter = btn.getAttribute('data-filter');
-
-        filterButtons.forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-
-        galleryCards.forEach((card) => {
-          const category = card.getAttribute('data-category');
-          if (filter === 'all' || category === filter) {
-            card.classList.remove('hidden');
-          } else {
-            card.classList.add('hidden');
-          }
-        });
-      });
-    });
-
-    // Lightbox Data & Controls
+    // Gallery Items Data (Single Source of Truth for Grid & Lightbox)
     const galleryItems = [
       {
-        src: 'Assets/Truck.jpeg',
-        alt: 'HANSAI SHIPPING LINE Inland Container Trucking Fleet',
-        tag: 'INLAND TRUCKING • INTERMODAL DISPATCH',
-        title: 'Armada Trucking Kontainer HANSAI',
-        desc: 'Unit tractor head dan chassis kontainer 40ft HANSAI SHIPPING LINE di area gudang dan loading dock untuk pengiriman kargo door-to-port.'
+        src: 'Assets/ship.jpeg',
+        alt: 'HANSAI SHIPPING LINE Ocean Container Vessel at Sea',
+        category: 'port',
+        badge: 'Ocean Freight',
+        badgeColor: 'bg-[#032746]/85',
+        code: 'LINER VESSEL',
+        eyebrow: 'OCEAN CARRIER OPERATIONS',
+        title: 'Kapal Kontainer Samudra HANSAI',
+        desc: 'Kapal peti kemas samudra membawa tumpukan kontainer HANSAI SHIPPING LINE melintasi jalur pelayaran internasional menuju pelabuhan tujuan.',
+        spec: 'GLOBAL OCEAN LINER ROUTE',
+        tag: 'OCEAN & PORT • LINER VESSEL'
+      },
+      {
+        src: 'Assets/crane.jpeg',
+        alt: 'Ship-to-Shore Gantry Crane Lifting HANSAI Container',
+        category: 'port',
+        badge: 'Port Crane',
+        badgeColor: 'bg-[#06345B]/85',
+        code: 'STS GANTRY',
+        eyebrow: 'QUAYSIDE LOADING & DISCHARGE',
+        title: 'Operasional Ship-to-Shore Gantry Crane',
+        desc: 'Proses pengangkatan unit kontainer 40ft HANSAI SHIPPING LINE (HSIL 482103 4) menggunakan gantry crane berkapasitas tinggi di dermaga peti kemas.',
+        spec: 'STS CRANE • 45G1 CONTAINER',
+        tag: 'OCEAN & PORT • QUAYSIDE CRANE'
+      },
+      {
+        src: 'Assets/port 2.jpeg',
+        alt: 'Aerial View of HANSAI Container Terminal Yard',
+        category: 'port',
+        badge: 'Terminal Hub',
+        badgeColor: 'bg-[#032746]/85',
+        code: 'PORT TERMINAL',
+        eyebrow: 'MAJOR MARITIME GATEWAY',
+        title: 'Pusat Terminal Peti Kemas HANSAI',
+        desc: 'Tampilan menyeluruh terminal pelabuhan dengan blok penumpukan kontainer putih dan magenta HANSAI SHIPPING LINE yang siap dimuat ke kapal.',
+        spec: 'HIGH-VOLUME TERMINAL YARD',
+        tag: 'OCEAN & PORT • TERMINAL HUB'
+      },
+      {
+        src: 'Assets/kontainerport.jpeg',
+        alt: 'Reach Stacker Handling HANSAI Container at Berth',
+        category: 'port',
+        badge: 'Port Handling',
+        badgeColor: 'bg-[#06345B]/85',
+        code: 'HSIL 482103 4',
+        eyebrow: 'PORT TERMINAL TRANSFER',
+        title: 'Penanganan Kontainer di Dermaga Pelabuhan',
+        desc: 'Pemindahan kontainer HANSAI SHIPPING LINE dengan alat berat reach stacker di area dermaga berlatar kapal kargo dan gantry crane.',
+        spec: 'BERTH TRANSFER • ISO 45G1',
+        tag: 'OCEAN & PORT • BERTH HANDLING'
+      },
+      {
+        src: 'Assets/pelni.jpeg',
+        alt: 'HANSAI Containers Loaded on Inter-Island Vessel Deck',
+        category: 'port',
+        badge: 'Inter-Island',
+        badgeColor: 'bg-[#0084FF]/90',
+        code: 'ON-DECK CARGO',
+        eyebrow: 'DOMESTIC & REGIONAL MARITIME',
+        title: 'Pelayaran Kontainer Antar-Pulau',
+        desc: 'Kontainer putih dan magenta HANSAI SHIPPING LINE terpasang aman di geladak kapal angkut antar-pulau dengan dukungan crane kapal.',
+        spec: 'DOMESTIC SEA CONNECTOR',
+        tag: 'OCEAN & PORT • INTER-ISLAND VESSEL'
+      },
+      {
+        src: 'Assets/port3.jpeg',
+        alt: 'HANSAI Container Trucks Boarding Ro-Ro Vessel Stern Ramp',
+        category: 'port',
+        badge: 'Ro-Ro Vessel',
+        badgeColor: 'bg-[#032746]/85',
+        code: 'STERN RAMP',
+        eyebrow: 'ROLL-ON / ROLL-OFF OPERATIONS',
+        title: 'Pemuatan Truk Kontainer via Kapal Ro-Ro',
+        desc: 'Armada truk trailer HANSAI SHIPPING LINE menaiki ramp buritan kapal Ro-Ro di pelabuhan untuk mempercepat distribusi lintas selat.',
+        spec: 'RO-RO STERN RAMP DISPATCH',
+        tag: 'OCEAN & PORT • RO-RO LOADING'
       },
       {
         src: 'Assets/Container 1.jpeg',
         alt: 'HANSAI SHIPPING LINE 40ft High Cube Container HSIL 482103',
-        tag: 'CONTAINER FLEET • ISO 45G1',
-        title: 'Unit Kontainer 40ft High Cube (HSIL 482103 4)',
-        desc: 'Kontainer peti kemas standar internasional HANSAI SHIPPING LINE di terminal pelabuhan utama di bawah gantry crane.'
+        category: 'container',
+        badge: 'Container Fleet',
+        badgeColor: 'bg-[#06345B]/85',
+        code: 'HSIL 482103 4',
+        eyebrow: 'PORT TERMINAL & ISO CONTAINER',
+        title: 'Unit Kontainer 40ft High Cube',
+        desc: 'Kontainer standar internasional ISO 45G1 milik HANSAI SHIPPING LINE di terminal peti kemas utama siap muat untuk pengiriman ekspor dan impor.',
+        spec: 'ISO CODE: 45G1 • DRY CARGO',
+        tag: 'CONTAINER FLEET • ISO 45G1'
+      },
+      {
+        src: 'Assets/kontainerpink.jpeg',
+        alt: 'HANSAI Signature Magenta 40ft High Cube Container',
+        category: 'container',
+        badge: 'Signature Fleet',
+        badgeColor: 'bg-[#0084FF]/90',
+        code: 'MAGENTA 45G1',
+        eyebrow: 'HIGH-VISIBILITY CONTAINER UNIT',
+        title: 'Kontainer High Cube Edisi Magenta HANSAI',
+        desc: 'Unit kontainer High Cube 40ft edisi ikonik berwarna magenta HANSAI SHIPPING LINE yang ditempatkan di dek atas kapal kontainer.',
+        spec: '40FT HIGH CUBE • SIGNATURE EDITION',
+        tag: 'CONTAINER FLEET • MAGENTA 45G1'
+      },
+      {
+        src: 'Assets/load.jpeg',
+        alt: 'Palletized Cargo Stuffed Inside HANSAI Container',
+        category: 'container',
+        badge: 'Cargo Stuffing',
+        badgeColor: 'bg-[#032746]/85',
+        code: 'PALLET LOADED',
+        eyebrow: 'CARGO SAFETY & PACKING STANDARD',
+        title: 'Pemuatan Kargo Palet Terstandarisasi',
+        desc: 'Susunan kargo palet yang tertata rapi, terikat strapping band, dan terinspeksi di dalam unit kontainer HANSAI sebelum penyegelan.',
+        spec: 'SECURE PALLETIZED STUFFING',
+        tag: 'CONTAINER FLEET • CARGO STUFFING'
+      },
+      {
+        src: 'Assets/Truck.jpeg',
+        alt: 'HANSAI SHIPPING LINE Inland Container Trucking Fleet',
+        category: 'inland',
+        badge: 'Inland Trucking',
+        badgeColor: 'bg-[#032746]/85',
+        code: 'UNIT 40FT CHASSIS',
+        eyebrow: 'INTERMODAL LOGISTICS & DISPATCH',
+        title: 'Armada Trucking Kontainer HANSAI',
+        desc: 'Operasional angkutan darat intermodal menggunakan tractor head Hino dan chassis kontainer 40ft HANSAI di area gudang dan loading dock.',
+        spec: 'SPEC: 45G1 / 40FT CONTAINER',
+        tag: 'INLAND & RAIL • TRUCKING DISPATCH'
+      },
+      {
+        src: 'Assets/jalan tol.jpeg',
+        alt: 'HANSAI Container Trucks on Jakarta Tanjung Priok Toll Road',
+        category: 'inland',
+        badge: 'Toll Corridor',
+        badgeColor: 'bg-[#06345B]/85',
+        code: 'PORT HIGHWAY',
+        eyebrow: 'EXPRESS HIGHWAY CORRIDOR',
+        title: 'Distribusi Kontainer Koridor Jalan Tol',
+        desc: 'Konvoi armada truk trailer Hino & Isuzu pengangkut kontainer putih dan magenta HANSAI melaju di ruas tol menuju Pelabuhan Tanjung Priok.',
+        spec: 'JAKARTA • TANJUNG PRIOK CORRIDOR',
+        tag: 'INLAND & RAIL • HIGHWAY EXPRESS'
+      },
+      {
+        src: 'Assets/train.jpeg',
+        alt: 'Intermodal Freight Train Carrying HANSAI Containers',
+        category: 'inland',
+        badge: 'Rail Freight',
+        badgeColor: 'bg-[#0084FF]/90',
+        code: 'RAIL INTERMODAL',
+        eyebrow: 'RAILWAY CONTAINER LOGISTICS',
+        title: 'Angkutan Kereta Api Kontainer Intermodal',
+        desc: 'Integrasi logistik multimoda melalui kereta api peti kemas mengangkut unit kontainer putih dan magenta HANSAI melintasi jalur darat nasional.',
+        spec: 'MULTIMODAL RAIL CONNECTION',
+        tag: 'INLAND & RAIL • RAIL FREIGHT'
+      },
+      {
+        src: 'Assets/warehouse.jpeg',
+        alt: 'HANSAI Logistics Supply Depot Warehouse Loading Bays',
+        category: 'depot',
+        badge: 'Supply Depot',
+        badgeColor: 'bg-[#032746]/85',
+        code: 'LOADING BAYS',
+        eyebrow: 'WAREHOUSING & DISTRIBUTION',
+        title: 'HANSAI Logistics Supply Depot',
+        desc: 'Fasilitas pergudangan modern dengan loading dock kontainer putih dan magenta serta operasi forklift untuk aktivitas stuffing dan distribusi kargo.',
+        spec: 'INTEGRATED SUPPLY WAREHOUSE',
+        tag: 'DEPOT & WAREHOUSE • SUPPLY DEPOT'
       },
       {
         src: 'Assets/container2.jpeg',
         alt: 'HANSAI SHIPPING LINE Container Depot and Staging Yard',
-        tag: 'DEPOT & YARD • STAGING OPERATIONS',
-        title: 'Depo Kontainer & Area Staging HANSAI',
-        desc: 'Penataan unit peti kemas HANSAI SHIPPING LINE di area depo terpadu untuk inspeksi berkala dan kesiapan dispatch pengiriman.'
+        category: 'depot',
+        badge: 'Depot & Yard',
+        badgeColor: 'bg-[#0084FF]/90',
+        code: 'STAGING AREA',
+        eyebrow: 'DEPOT MANAGEMENT & STORAGE',
+        title: 'Depo Kontainer & Area Staging',
+        desc: 'Penataan unit peti kemas HANSAI SHIPPING LINE di area depo terpadu untuk inspeksi pra-perjalanan, perawatan berkala, dan kesiapan dispatch.',
+        spec: 'STATUS: READY FOR DISPATCH',
+        tag: 'DEPOT & WAREHOUSE • STAGING YARD'
       }
     ];
+
+    const galleryGrid = document.getElementById('gallery-grid');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    let activeFilter = 'all';
+
+    function renderGalleryCards(filter) {
+      activeFilter = filter;
+      const visibleItems = galleryItems
+        .map((item, index) => ({ item, index }))
+        .filter(({ item }) => filter === 'all' || item.category === filter);
+
+      galleryGrid.innerHTML = visibleItems.map(({ item, index }) => `
+        <article data-category="${item.category}"
+          class="gallery-card bg-white rounded-3xl border border-gray-200 overflow-hidden shadow-editorial-card flex flex-col justify-between">
+          <div>
+            <div class="gallery-media relative h-72 sm:h-80 w-full overflow-hidden bg-gray-100 cursor-pointer group"
+              data-lightbox-index="${index}">
+              <img src="${item.src}" alt="${item.alt}" loading="lazy"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <div class="absolute top-4 right-4 z-10">
+                <span class="w-9 h-9 rounded-full bg-white/90 text-[#032746] flex items-center justify-center shadow-md group-hover:bg-[#0084FF] group-hover:text-white transition-colors">
+                  <i data-lucide="zoom-in" class="w-4 h-4"></i>
+                </span>
+              </div>
+              <div class="absolute bottom-4 left-4 right-4 z-10 flex items-center justify-between text-white">
+                <span class="text-[11px] font-mono uppercase ${item.badgeColor} backdrop-blur-md px-3 py-1 rounded-full border border-white/20">
+                  ${item.badge}
+                </span>
+                <span class="text-[11px] font-mono text-white/90">${item.code}</span>
+              </div>
+            </div>
+
+            <div class="p-6 sm:p-7">
+              <div class="text-xs font-mono font-bold text-[#0084FF] uppercase tracking-wider mb-1.5">
+                ${item.eyebrow}
+              </div>
+              <h2 class="text-xl font-extrabold text-[#032746] mb-2.5">
+                ${item.title}
+              </h2>
+              <p class="text-gray-600 text-sm leading-relaxed">
+                ${item.desc}
+              </p>
+            </div>
+          </div>
+
+          <div class="px-6 sm:px-7 pb-6 pt-4 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500 font-mono">
+            <span>${item.spec}</span>
+            <button type="button" data-lightbox-index="${index}"
+              class="text-[#06345B] font-bold hover:text-[#0084FF] inline-flex items-center space-x-1 transition-colors">
+              <span>View Photo</span>
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </article>
+      `).join('');
+
+      lucide.createIcons();
+
+      galleryGrid.querySelectorAll('[data-lightbox-index]').forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+          const idx = parseInt(trigger.getAttribute('data-lightbox-index'), 10);
+          openLightbox(idx);
+        });
+      });
+    }
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderGalleryCards(filter);
+      });
+    });
 
     let currentIndex = 0;
     const lightboxModal = document.getElementById('lightbox-modal');
@@ -665,13 +750,6 @@
       document.body.classList.remove('modal-open');
     }
 
-    document.querySelectorAll('[data-lightbox-index]').forEach((trigger) => {
-      trigger.addEventListener('click', () => {
-        const idx = parseInt(trigger.getAttribute('data-lightbox-index'), 10);
-        openLightbox(idx);
-      });
-    });
-
     document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
     document.getElementById('lightbox-prev').addEventListener('click', () => renderLightbox(currentIndex - 1));
     document.getElementById('lightbox-next').addEventListener('click', () => renderLightbox(currentIndex + 1));
@@ -686,6 +764,9 @@
       if (e.key === 'ArrowLeft') renderLightbox(currentIndex - 1);
       if (e.key === 'ArrowRight') renderLightbox(currentIndex + 1);
     });
+
+    // Initial render
+    renderGalleryCards('all');
   </script>
 
 </body>
