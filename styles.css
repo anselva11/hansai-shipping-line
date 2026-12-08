@@ -236,4 +236,38 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   border-left: 3px solid #06345B;
 }
 
+/* Client Logos Horizontal Marquee */
+@keyframes client-marquee-left {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes client-marquee-right {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+.client-marquee-mask {
+  -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+}
+
+.client-marquee-track-left {
+  display: flex;
+  width: max-content;
+  animation: client-marquee-left 45s linear infinite;
+}
+
+.client-marquee-track-right {
+  display: flex;
+  width: max-content;
+  animation: client-marquee-right 48s linear infinite;
+}
+
+.client-marquee-mask:hover .client-marquee-track-left,
+.client-marquee-mask:hover .client-marquee-track-right {
+  animation-play-state: paused;
+}
+
+
 

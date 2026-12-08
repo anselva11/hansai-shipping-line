@@ -13,6 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initFleetTabs();
   initIndustrySlider();
   initLiveTelemetrySimulation();
+  initClientsMarquee();
 });
 
 /* ==========================================================================
@@ -1254,5 +1255,14 @@ function initLiveTelemetrySimulation() {
         speedDisplay.textContent = `${speed} KTS`;
       }
     }, 3500);
+  }
+}
+
+/* ==========================================================================
+   11. HANSAI CLIENTS MARQUEE
+   ========================================================================== */
+function initClientsMarquee() {
+  if (typeof window.renderHansaiClientMarquee === 'function') {
+    window.renderHansaiClientMarquee('index-clients-row-1', 'index-clients-row-2');
   }
 }

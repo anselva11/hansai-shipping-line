@@ -77,10 +77,11 @@
       </a>
 
       <!-- Center Navigation Links (Matching Reference) -->
-      <nav class="hidden lg:flex items-center space-x-9 text-[14px] font-medium text-gray-700">
+      <nav class="hidden lg:flex items-center space-x-8 text-[14px] font-medium text-gray-700">
         <a href="#about" class="nav-anchor hover:text-black transition-colors py-1">About us</a>
         <a href="leadership.html" class="nav-anchor hover:text-black transition-colors py-1">Leadership</a>
         <a href="#services" class="nav-anchor hover:text-black transition-colors py-1">Services</a>
+        <a href="clients.html" class="nav-anchor hover:text-black transition-colors py-1">Clients</a>
         <a href="gallery.html" class="nav-anchor hover:text-black transition-colors py-1">Gallery</a>
         <a href="#industries" class="nav-anchor hover:text-black transition-colors py-1">Our Approach</a>
         <a href="#technology" class="nav-anchor hover:text-black transition-colors py-1">Technology</a>
@@ -127,6 +128,7 @@
         <nav class="flex flex-col space-y-4 py-6 text-lg font-medium text-gray-800">
           <a href="#about" class="nav-anchor hover:text-[#06345B] py-2 border-b border-gray-50">About us</a>
           <a href="leadership.html" class="hover:text-[#06345B] py-2 border-b border-gray-50">Leadership</a>
+          <a href="clients.html" class="hover:text-[#06345B] py-2 border-b border-gray-50">Clients</a>
           <a href="gallery.html" class="hover:text-[#06345B] py-2 border-b border-gray-50">Gallery</a>
           <a href="#services" class="nav-anchor hover:text-[#06345B] py-2 border-b border-gray-50">Services</a>
           <a href="#industries" class="nav-anchor hover:text-[#06345B] py-2 border-b border-gray-50">Our Approach</a>
@@ -1160,6 +1162,46 @@
 
 
     <!-- ====================================================================
+         SECTION 9 — HANSAI CLIENTS (Scrolling Corporate Logos Showcase)
+         ==================================================================== -->
+    <section id="clients"
+      class="editorial-canvas-card p-6 sm:p-10 lg:p-12 shadow-editorial-card overflow-hidden"
+      data-reveal>
+
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+        <div class="space-y-3">
+          <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-blue-50 text-[#06345B] text-xs font-mono font-semibold">
+            <span>HANSAI CLIENTS</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#032746] tracking-tight">
+            Trusted by Leading Enterprises &amp; Global Shippers
+          </h2>
+          <p class="text-gray-600 text-sm sm:text-base max-w-2xl">
+            Perusahaan nasional dan multinasional yang mempercayakan distribusi kontainer serta rantai pasok maritimnya bersama HANSAI SHIPPING LINE.
+          </p>
+        </div>
+
+        <a href="clients.html"
+          class="inline-flex items-center space-x-2 px-6 py-3 rounded-full text-xs sm:text-sm font-semibold text-white bg-[#032746] hover:bg-[#06345B] transition-all duration-200 shadow-sm flex-shrink-0 self-start md:self-auto">
+          <span>View All HANSAI Clients</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+
+      <!-- Dual Infinite Horizontal Scrolling Client Logos -->
+      <div class="space-y-4">
+        <div class="client-marquee-mask overflow-hidden py-1">
+          <div id="index-clients-row-1" class="client-marquee-track-left gap-4"></div>
+        </div>
+        <div class="client-marquee-mask overflow-hidden py-1">
+          <div id="index-clients-row-2" class="client-marquee-track-right gap-4"></div>
+        </div>
+      </div>
+
+    </section>
+
+
+    <!-- ====================================================================
          SECTION 10 — CONTACT DIRECTORY (Comprehensive Inquiries)
          ==================================================================== -->
     <section id="contact" class="editorial-canvas-card p-6 sm:p-10 lg:p-12 shadow-editorial-card" data-reveal>
@@ -1351,6 +1393,7 @@
           <ul class="space-y-2 text-sm text-white/70">
             <li><a href="#about" class="hover:text-white transition-colors">About Us</a></li>
             <li><a href="leadership.html" class="hover:text-white transition-colors">Leadership Team</a></li>
+            <li><a href="clients.html" class="hover:text-white transition-colors">HANSAI Clients</a></li>
             <li><a href="gallery.html" class="hover:text-white transition-colors">Operations Gallery</a></li>
             <li><a href="#fleet" class="hover:text-white transition-colors">Our Fleet & Vessels</a></li>
             <li><a href="#industries" class="hover:text-white transition-colors">Industries We Serve</a></li>
@@ -2271,6 +2314,9 @@
 
   <!-- Global Countries & Ports Database -->
   <script src="countries-data.js"></script>
+
+  <!-- Corporate Clients Data & Marquee Renderer -->
+  <script src="clients-data.js"></script>
 
   <!-- Main ES6 JavaScript -->
   <script src="main.js"></script>
