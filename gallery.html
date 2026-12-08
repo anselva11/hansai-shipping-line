@@ -202,23 +202,31 @@
         <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Gallery category filter">
           <button type="button" data-filter="all"
             class="filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-gray-300 bg-white text-gray-700 hover:border-[#032746] transition-colors">
-            All Operations (14)
+            All Themes (28)
+          </button>
+          <button type="button" data-filter="vessels"
+            class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-gray-300 bg-white text-gray-700 hover:border-[#032746] transition-colors">
+            Ocean Fleet &amp; Vessels (6)
           </button>
           <button type="button" data-filter="port"
             class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-gray-300 bg-white text-gray-700 hover:border-[#032746] transition-colors">
-            Ocean &amp; Port (6)
+            Port &amp; Terminal (5)
           </button>
-          <button type="button" data-filter="container"
+          <button type="button" data-filter="containers"
             class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-gray-300 bg-white text-gray-700 hover:border-[#032746] transition-colors">
-            Container Fleet (3)
+            Containers &amp; Cargo (5)
           </button>
-          <button type="button" data-filter="inland"
+          <button type="button" data-filter="transport"
             class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-gray-300 bg-white text-gray-700 hover:border-[#032746] transition-colors">
-            Inland &amp; Rail (3)
+            Inland, Rail &amp; Air (5)
           </button>
           <button type="button" data-filter="depot"
             class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-gray-300 bg-white text-gray-700 hover:border-[#032746] transition-colors">
-            Depot &amp; Warehouse (2)
+            Warehouse &amp; Depot (2)
+          </button>
+          <button type="button" data-filter="team"
+            class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-gray-300 bg-white text-gray-700 hover:border-[#032746] transition-colors">
+            Offices &amp; Team (5)
           </button>
         </div>
 
@@ -233,15 +241,11 @@
 
 
   <!-- ====================================================================
-       SECTION 3 — GALLERY GRID
+       SECTION 3 — GALLERY SECTIONS BY THEME (PHOTOS ONLY)
        ==================================================================== -->
   <section class="py-14 sm:py-20 px-6 sm:px-10 lg:px-16">
-    <div class="max-w-[1400px] mx-auto space-y-12">
-
-      <div id="gallery-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        <!-- Populated from galleryItems -->
-      </div>
-
+    <div id="gallery-sections" class="max-w-[1400px] mx-auto space-y-16">
+      <!-- Populated by theme from galleryThemes -->
     </div>
   </section>
 
@@ -443,53 +447,130 @@
       });
     }
 
-    // Gallery Items Data (Photos Only)
-    const galleryItems = [
-      { src: 'Assets/ship.jpeg', alt: 'HANSAI SHIPPING LINE Ocean Container Vessel at Sea', category: 'port' },
-      { src: 'Assets/crane.jpeg', alt: 'Ship-to-Shore Gantry Crane Lifting HANSAI Container', category: 'port' },
-      { src: 'Assets/port 2.jpeg', alt: 'Aerial View of HANSAI Container Terminal Yard', category: 'port' },
-      { src: 'Assets/kontainerport.jpeg', alt: 'Reach Stacker Handling HANSAI Container at Berth', category: 'port' },
-      { src: 'Assets/pelni.jpeg', alt: 'HANSAI Containers Loaded on Inter-Island Vessel Deck', category: 'port' },
-      { src: 'Assets/port3.jpeg', alt: 'HANSAI Container Trucks Boarding Ro-Ro Vessel Stern Ramp', category: 'port' },
-      { src: 'Assets/Container 1.jpeg', alt: 'HANSAI SHIPPING LINE 40ft High Cube Container HSIL 482103', category: 'container' },
-      { src: 'Assets/kontainerpink.jpeg', alt: 'HANSAI Signature Magenta 40ft High Cube Container', category: 'container' },
-      { src: 'Assets/load.jpeg', alt: 'Palletized Cargo Stuffed Inside HANSAI Container', category: 'container' },
-      { src: 'Assets/Truck.jpeg', alt: 'HANSAI SHIPPING LINE Inland Container Trucking Fleet', category: 'inland' },
-      { src: 'Assets/jalan tol.jpeg', alt: 'HANSAI Container Trucks on Jakarta Tanjung Priok Toll Road', category: 'inland' },
-      { src: 'Assets/train.jpeg', alt: 'Intermodal Freight Train Carrying HANSAI Containers', category: 'inland' },
-      { src: 'Assets/warehouse.jpeg', alt: 'HANSAI Logistics Supply Depot Warehouse Loading Bays', category: 'depot' },
-      { src: 'Assets/container2.jpeg', alt: 'HANSAI SHIPPING LINE Container Depot and Staging Yard', category: 'depot' }
+    // Gallery Themes & Photos Data (Separated by Theme, Photos Only)
+    const galleryThemes = [
+      {
+        id: 'vessels',
+        code: '01',
+        title: 'Ocean Fleet & Vessels',
+        items: [
+          { src: 'Assets/kapal 1.jpeg', alt: 'HANSAI EXPRESS Container Vessel' },
+          { src: 'Assets/kapal 2.jpeg', alt: 'HANSAI EXPRESS 2 Container Vessel' },
+          { src: 'Assets/kapal3.jpeg', alt: 'HANSAI EXPRESS 3 Container Vessel' },
+          { src: 'Assets/kapal4.jpeg', alt: 'HANSAI EXPRESS 4 at Port Berth' },
+          { src: 'Assets/ship.jpeg', alt: 'HANSAI SHIPPING LINE Ocean Container Vessel' },
+          { src: 'Assets/pelni.jpeg', alt: 'HANSAI Containers on Inter-Island Vessel' }
+        ]
+      },
+      {
+        id: 'port',
+        code: '02',
+        title: 'Port & Terminal Operations',
+        items: [
+          { src: 'Assets/crane.jpeg', alt: 'Ship-to-Shore Gantry Crane Operations' },
+          { src: 'Assets/port 2.jpeg', alt: 'Aerial Container Terminal Yard' },
+          { src: 'Assets/kontainerport.jpeg', alt: 'Reach Stacker Handling Container at Berth' },
+          { src: 'Assets/port3.jpeg', alt: 'Ro-Ro Vessel Stern Ramp Container Loading' },
+          { src: 'Assets/warehouse port.jpeg', alt: 'Port Logistics Warehouse & Loading Bays' }
+        ]
+      },
+      {
+        id: 'containers',
+        code: '03',
+        title: 'Containers & Cargo Loading',
+        items: [
+          { src: 'Assets/Container 1.jpeg', alt: 'HANSAI 40ft High Cube Container' },
+          { src: 'Assets/kontainerpink.jpeg', alt: 'HANSAI Signature Magenta Container' },
+          { src: 'Assets/load.jpeg', alt: 'Palletized Cargo Inside Container' },
+          { src: 'Assets/load2.jpeg', alt: 'Container Cargo Stuffing Operations' },
+          { src: 'Assets/solarpanel.jpeg', alt: 'Solar Panel Cargo Loaded in Container' }
+        ]
+      },
+      {
+        id: 'transport',
+        code: '04',
+        title: 'Inland, Rail & Air Freight',
+        items: [
+          { src: 'Assets/Truck.jpeg', alt: 'HANSAI Inland Container Truck' },
+          { src: 'Assets/jalan tol.jpeg', alt: 'HANSAI Container Trucks on Toll Road' },
+          { src: 'Assets/train.jpeg', alt: 'Intermodal Freight Train Carrying HANSAI Containers' },
+          { src: 'Assets/awb1.jpeg', alt: 'HANSAI Air Cargo Priority Handling' },
+          { src: 'Assets/awb2.jpeg', alt: 'HANSAI Air Freighter Cargo Loading' }
+        ]
+      },
+      {
+        id: 'depot',
+        code: '05',
+        title: 'Warehouse & Container Depot',
+        items: [
+          { src: 'Assets/warehouse.jpeg', alt: 'HANSAI Logistics Supply Depot' },
+          { src: 'Assets/container2.jpeg', alt: 'HANSAI Container Depot & Staging Yard' }
+        ]
+      },
+      {
+        id: 'team',
+        code: '06',
+        title: 'Offices, Culture & Team',
+        items: [
+          { src: 'Assets/kantor pusat.jpeg', alt: 'HANSAI SHIPPING LINE Headquarters' },
+          { src: 'Assets/kantor2.jpeg', alt: 'HANSAI SHIPPING LINE Main Branch' },
+          { src: 'Assets/dalam kantor.jpeg', alt: 'HANSAI Customer Service & Operations Office' },
+          { src: 'Assets/team kantor.jpeg', alt: 'HANSAI Tanjung Priok Port Operations Team' },
+          { src: 'Assets/team lapangan.jpeg', alt: 'HANSAI SHIPPING LINE Family Gathering Team' }
+        ]
+      }
     ];
 
-    const galleryGrid = document.getElementById('gallery-grid');
+    const galleryItems = galleryThemes.flatMap((theme) => theme.items);
+    const gallerySections = document.getElementById('gallery-sections');
     const filterButtons = document.querySelectorAll('.filter-btn');
-    let activeFilter = 'all';
 
-    function renderGalleryCards(filter) {
-      activeFilter = filter;
-      const visibleItems = galleryItems
-        .map((item, index) => ({ item, index }))
-        .filter(({ item }) => filter === 'all' || item.category === filter);
+    function renderGalleryByTheme(filter) {
+      let globalOffset = 0;
+      const themeRanges = galleryThemes.map((theme) => {
+        const start = globalOffset;
+        globalOffset += theme.items.length;
+        return { ...theme, start };
+      });
 
-      galleryGrid.innerHTML = visibleItems.map(({ item, index }) => `
-        <article data-category="${item.category}"
-          class="gallery-card bg-white rounded-3xl border border-gray-200 overflow-hidden shadow-editorial-card cursor-pointer group"
-          data-lightbox-index="${index}">
-          <div class="relative aspect-[16/10] w-full overflow-hidden bg-gray-100">
-            <img src="${item.src}" alt="${item.alt}" loading="lazy"
-              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-            <div class="absolute top-3.5 right-3.5 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-              <span class="w-9 h-9 rounded-full bg-white/90 text-[#032746] flex items-center justify-center shadow-md">
-                <i data-lucide="zoom-in" class="w-4 h-4"></i>
-              </span>
+      const visibleThemes = themeRanges.filter((theme) => filter === 'all' || theme.id === filter);
+
+      gallerySections.innerHTML = visibleThemes.map((theme) => `
+        <div class="space-y-6">
+          <div class="flex items-end justify-between border-b border-gray-200 pb-4">
+            <div>
+              <span class="text-xs font-mono font-bold text-[#0084FF] uppercase tracking-wider">THEME ${theme.code}</span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-[#032746] mt-1">${theme.title}</h2>
             </div>
+            <span class="text-xs font-mono text-gray-500">${theme.items.length} Photos</span>
           </div>
-        </article>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            ${theme.items.map((item, localIdx) => {
+              const idx = theme.start + localIdx;
+              return `
+                <article
+                  class="gallery-card bg-white rounded-3xl border border-gray-200 overflow-hidden shadow-editorial-card cursor-pointer group"
+                  data-lightbox-index="${idx}">
+                  <div class="relative aspect-[16/10] w-full overflow-hidden bg-gray-100">
+                    <img src="${item.src}" alt="${item.alt}" loading="lazy"
+                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute top-3.5 right-3.5 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                      <span class="w-9 h-9 rounded-full bg-white/90 text-[#032746] flex items-center justify-center shadow-md">
+                        <i data-lucide="zoom-in" class="w-4 h-4"></i>
+                      </span>
+                    </div>
+                  </div>
+                </article>
+              `;
+            }).join('')}
+          </div>
+        </div>
       `).join('');
 
       lucide.createIcons();
 
-      galleryGrid.querySelectorAll('[data-lightbox-index]').forEach((trigger) => {
+      gallerySections.querySelectorAll('[data-lightbox-index]').forEach((trigger) => {
         trigger.addEventListener('click', () => {
           const idx = parseInt(trigger.getAttribute('data-lightbox-index'), 10);
           openLightbox(idx);
@@ -502,7 +583,7 @@
         const filter = btn.getAttribute('data-filter');
         filterButtons.forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
-        renderGalleryCards(filter);
+        renderGalleryByTheme(filter);
       });
     });
 
@@ -544,7 +625,7 @@
     });
 
     // Initial render
-    renderGalleryCards('all');
+    renderGalleryByTheme('all');
   </script>
 
 </body>
