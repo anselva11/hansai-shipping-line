@@ -230,24 +230,26 @@ window.HANSAI_CLIENTS = [
 
 window.createHansaiClientCard = function (client, isMarquee) {
   const cardClass = isMarquee
-    ? 'w-[220px] sm:w-[240px] flex-shrink-0 bg-white border-r border-gray-200/80 hover:bg-slate-50/70 transition-colors flex flex-col justify-between'
+    ? 'w-[260px] sm:w-[300px] lg:w-[320px] flex-shrink-0 bg-white border-r border-gray-200/80 hover:bg-slate-50/70 transition-colors flex flex-col justify-between'
     : 'bg-white border border-gray-200/90 rounded-2xl hover:border-[#06345B]/40 hover:shadow-editorial-card transition-all flex flex-col justify-between';
 
   return `
     <div data-sector="${client.sector}" class="${cardClass}" title="${client.fullName}">
-      <div class="flex items-center justify-between px-5 pt-4">
-        <span class="text-[11px] font-mono font-semibold text-emerald-700">${client.num}</span>
-        <span class="text-[10px] font-mono tracking-wider text-gray-400 uppercase">${client.country}</span>
+      <div class="flex items-center justify-between px-6 pt-5">
+        <span class="text-xs font-mono font-semibold text-emerald-700">${client.num}</span>
+        <span class="text-[11px] font-mono tracking-wider text-gray-400 uppercase">${client.country}</span>
       </div>
 
-      <div class="h-24 flex items-center justify-center px-5 py-3">
-        ${client.logoSvg}
+      <div class="h-32 sm:h-36 flex items-center justify-center px-6 py-4">
+        <div class="transform scale-110 sm:scale-125 flex items-center justify-center">
+          ${client.logoSvg}
+        </div>
       </div>
 
-      <div class="mx-5 border-t border-gray-100"></div>
+      <div class="mx-6 border-t border-gray-100"></div>
 
-      <div class="px-4 py-3.5 text-center">
-        <div class="text-[13px] font-bold text-[#1A232E] truncate">${client.name}</div>
+      <div class="px-5 py-4 text-center">
+        <div class="text-sm font-bold text-[#1A232E] truncate">${client.name}</div>
       </div>
     </div>
   `;
