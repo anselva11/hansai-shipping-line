@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Real-Time Shipment Tracking — HANSAI SHIPPING LINE</title>
+  <meta name="description"
+    content="Track your HANSAI SHIPPING LINE containers and shipments in real time with live satellite GPS telemetry, vessel voyage status, and port checkpoint milestones.">
+
+  <!-- Favicon / Brand Icon -->
+  <link rel="icon" type="image/png" href="Assets/logo-transparent.png">
+
+  <!-- Google Fonts (Plus Jakarta Sans & JetBrains Mono) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              navy: '#06345B',
+              dark: '#032746',
+              white: '#FFFFFF',
+              light: '#F4F5F6',
+              gray: '#8A929B',
+              canvas: '#ECEEF2',
+              card: '#FFFFFF',
+              border: '#E2E5EA',
+              accent: '#0084FF',
+              accentHover: '#0070D8'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          },
+          boxShadow: {
+            'editorial': '0 1px 3px 0 rgba(0, 0, 0, 0.04), 0 1px 2px 0 rgba(0, 0, 0, 0.02)',
+            'editorial-card': '0 4px 24px -2px rgba(6, 52, 91, 0.06)',
+            'editorial-hover': '0 16px 36px -4px rgba(6, 52, 91, 0.12)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    @keyframes dash-flow {
+      to {
+        stroke-dashoffset: -24;
+      }
+    }
+    .nautical-route-line {
+      stroke-dasharray: 6 6;
+      animation: dash-flow 1.4s linear infinite;
+    }
+    .sample-pill.active {
+      background-color: #032746;
+      color: #FFFFFF;
+      border-color: #032746;
+    }
+  </style>
+</head>
+
+<body class="bg-white text-gray-900 antialiased selection:bg-[#06345B] selection:text-white">
+
+  <!-- ====================================================================
+       SECTION 1 — NAVIGATION BAR
+       ==================================================================== -->
+  <header id="main-navbar"
+    class="sticky top-0 z-40 bg-white/95 backdrop-blur-md transition-all duration-300 py-4 px-6 sm:px-10 lg:px-16 border-b border-gray-100">
+    <div class="max-w-[1400px] mx-auto flex items-center justify-between">
+
+      <!-- Brand Logo -->
+      <a href="index.html" class="flex items-center group focus:outline-none" aria-label="HANSAI SHIPPING LINE Home">
+        <img src="Assets/logo-white.png" alt="HANSAI SHIPPING LINE"
+          class="h-9 sm:h-11 w-auto object-contain [filter:brightness(0)] hover:[filter:brightness(0)_saturate(100%)_invert(14%)_sepia(85%)_saturate(1915%)_hue-rotate(186deg)] transition-all duration-200 group-hover:scale-[1.02]">
+      </a>
+
+      <!-- Center Navigation Links -->
+      <nav class="hidden lg:flex items-center space-x-8 text-[14px] font-medium text-gray-700">
+        <a href="index.html#about" class="hover:text-black transition-colors py-1">About us</a>
+        <a href="leadership.html" class="hover:text-black transition-colors py-1">Leadership</a>
+        <a href="index.html#services" class="hover:text-black transition-colors py-1">Services</a>
+        <a href="tracking.html" class="text-[#06345B] font-bold border-b-2 border-[#06345B] py-1">Tracking</a>
+        <a href="clients.html" class="hover:text-black transition-colors py-1">Clients</a>
+        <a href="gallery.html" class="hover:text-black transition-colors py-1">Gallery</a>
+      </nav>
+
+      <!-- Right CTAs -->
+      <div class="hidden sm:flex items-center space-x-3">
+        <a href="index.html#contact"
+          class="px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-white bg-[#111827] hover:bg-[#06345B] transition-all duration-200 shadow-sm">
+          Contact Us
+        </a>
+        <a href="signin.html"
+          class="px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-gray-800 bg-white border border-gray-300 hover:border-gray-500 transition-all duration-200 shadow-sm">
+          Sign In
+        </a>
+      </div>
+
+      <!-- Mobile Hamburger Button -->
+      <button id="mobile-menu-btn" type="button"
+        class="lg:hidden p-2 rounded-xl text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-[#06345B]"
+        aria-label="Open Mobile Menu">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+
+    </div>
+  </header>
+
+  <!-- Mobile Menu Drawer Overlay -->
+  <div id="mobile-menu"
+    class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300">
+    <div
+      class="mobile-menu-drawer fixed top-0 right-0 w-full max-w-sm h-full bg-white shadow-2xl p-6 flex flex-col justify-between transform translate-x-full transition-transform duration-300 ease-out">
+      <div>
+        <div class="flex items-center justify-between pb-6 border-b border-gray-100">
+          <img src="Assets/logo-white.png" alt="HANSAI" class="h-8 w-auto object-contain [filter:brightness(0)]">
+          <button id="mobile-menu-close" class="p-2 rounded-full hover:bg-gray-100 text-gray-500 hover:text-gray-900"
+            aria-label="Close menu">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <nav class="flex flex-col space-y-4 py-6 text-lg font-medium text-gray-800">
+          <a href="index.html" class="hover:text-[#06345B] py-2 border-b border-gray-50">Home</a>
+          <a href="index.html#about" class="hover:text-[#06345B] py-2 border-b border-gray-50">About us</a>
+          <a href="leadership.html" class="hover:text-[#06345B] py-2 border-b border-gray-50">Leadership</a>
+          <a href="tracking.html" class="text-[#06345B] font-bold py-2 border-b border-gray-50">Real-Time Tracking</a>
+          <a href="clients.html" class="hover:text-[#06345B] py-2 border-b border-gray-50">HANSAI Clients</a>
+          <a href="gallery.html" class="hover:text-[#06345B] py-2 border-b border-gray-50">Gallery</a>
+          <a href="index.html#contact" class="hover:text-[#06345B] py-2 border-b border-gray-50">Contact Us</a>
+        </nav>
+      </div>
+
+      <div class="space-y-3 pt-6 border-t border-gray-100">
+        <div class="grid grid-cols-2 gap-2">
+          <a href="signin.html"
+            class="py-3 rounded-full text-center font-semibold text-gray-800 bg-white border border-gray-300 hover:border-gray-500 transition-colors shadow-sm block text-sm">
+            Sign In
+          </a>
+          <a href="signup.html"
+            class="py-3 rounded-full text-center font-semibold text-white bg-[#06345B] hover:bg-[#032746] transition-colors shadow-md block text-sm">
+            Register
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ====================================================================
+       SECTION 2 — TRACKING HERO & SEARCH BAR
+       ==================================================================== -->
+  <section class="bg-[#F4F5F6] border-b border-gray-200/80 pt-10 pb-14 px-6 sm:px-10 lg:px-16">
+    <div class="max-w-[1400px] mx-auto">
+
+      <!-- Breadcrumbs -->
+      <div class="flex items-center space-x-2 text-xs font-mono text-gray-500 uppercase tracking-wider mb-6">
+        <a href="index.html" class="hover:text-[#06345B] transition-colors">Home</a>
+        <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+        <a href="index.html#technology" class="hover:text-[#06345B] transition-colors">Technology</a>
+        <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+        <span class="text-[#06345B] font-bold">Real-Time Shipment Tracking</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+        <div class="lg:col-span-7">
+          <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white border border-gray-200 text-[#06345B] text-xs font-mono font-bold uppercase tracking-wider mb-4 shadow-sm">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 radar-pulse"></span>
+            <span>SATELLITE TELEMETRY &amp; AIS VESSEL FEED</span>
+          </div>
+          <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-[#032746] tracking-tight leading-[1.08]">
+            Real-Time Shipment Tracking
+          </h1>
+          <p class="mt-4 text-gray-600 text-sm sm:text-base leading-relaxed max-w-2xl">
+            Pantau posisi kapal, telemetri sensor kontainer (suhu, kelembaban, segel elektronik), serta checkpoint perjalanan kargo Anda secara real-time dari pelabuhan asal hingga tujuan.
+          </p>
+        </div>
+
+        <!-- Live Search Box -->
+        <div class="lg:col-span-5">
+          <div class="bg-white rounded-3xl p-5 sm:p-6 border border-gray-200 shadow-editorial-card">
+            <form id="tracking-search-form" class="space-y-3">
+              <label for="tracking-input" class="block text-xs font-mono font-bold uppercase tracking-wider text-[#06345B]">
+                Container / Bill of Lading / Booking No.
+              </label>
+              <div class="flex flex-col sm:flex-row gap-2.5">
+                <div class="relative flex-1">
+                  <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                  <input id="tracking-input" type="text" placeholder="Contoh: HNSU-849201-9"
+                    class="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 bg-gray-50 text-sm font-mono uppercase text-gray-900 placeholder:normal-case placeholder:text-gray-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#06345B]">
+                </div>
+                <button type="submit"
+                  class="px-6 py-3 rounded-xl bg-[#032746] hover:bg-[#06345B] text-white text-sm font-semibold transition-colors shadow-sm flex items-center justify-center space-x-2 flex-shrink-0">
+                  <i data-lucide="crosshair" class="w-4 h-4"></i>
+                  <span>Track</span>
+                </button>
+              </div>
+            </form>
+
+            <!-- Quick Sample Container Pills -->
+            <div class="mt-4 pt-3.5 border-t border-gray-100">
+              <div class="text-[11px] font-mono text-gray-400 uppercase mb-2">Active Tracked Units:</div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" data-track-id="HNSU-849201-9"
+                  class="sample-pill active px-3 py-1 rounded-full text-xs font-mono font-semibold border border-gray-200 bg-gray-50 text-gray-700 hover:border-[#032746] transition-colors">
+                  HNSU-849201-9
+                </button>
+                <button type="button" data-track-id="HSIL-482103-4"
+                  class="sample-pill px-3 py-1 rounded-full text-xs font-mono font-semibold border border-gray-200 bg-gray-50 text-gray-700 hover:border-[#032746] transition-colors">
+                  HSIL-482103-4
+                </button>
+                <button type="button" data-track-id="HNSU-339102-4"
+                  class="sample-pill px-3 py-1 rounded-full text-xs font-mono font-semibold border border-gray-200 bg-gray-50 text-gray-700 hover:border-[#032746] transition-colors">
+                  HNSU-339102-4
+                </button>
+                <button type="button" data-track-id="HNSU-551092-7"
+                  class="sample-pill px-3 py-1 rounded-full text-xs font-mono font-semibold border border-gray-200 bg-gray-50 text-gray-700 hover:border-[#032746] transition-colors">
+                  HNSU-551092-7
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ====================================================================
+       SECTION 3 — LIVE TELEMETRY & VOYAGE DASHBOARD
+       ==================================================================== -->
+  <section class="py-12 sm:py-16 px-6 sm:px-10 lg:px-16 bg-white">
+    <div class="max-w-[1400px] mx-auto space-y-10">
+
+      <!-- Top Summary Banner -->
+      <div class="bg-[#032746] text-white rounded-3xl p-6 sm:p-8 shadow-xl relative overflow-hidden">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-mono text-emerald-300">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 radar-pulse"></span>
+                <span id="detail-status-badge">ON TRACK • LIVE TELEMETRY</span>
+              </span>
+              <span id="detail-container-spec" class="text-xs font-mono text-white/60">40FT HIGH CUBE (45G1)</span>
+            </div>
+
+            <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1 pt-1">
+              <h2 id="detail-container-no" class="text-2xl sm:text-4xl font-extrabold font-mono tracking-tight">HNSU-849201-9</h2>
+              <span id="detail-vessel" class="text-sm sm:text-base text-blue-300 font-medium">HANSAI PACIFIC STAR • Voyage HP-0428W</span>
+            </div>
+            <p id="detail-commodity" class="text-xs sm:text-sm text-white/75">
+              Precision High-Tech Equipment &amp; Industrial Components
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <button id="copy-link-btn" type="button"
+              class="px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold text-white transition-colors inline-flex items-center space-x-2">
+              <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+              <span id="copy-link-label">Copy Tracking Link</span>
+            </button>
+            <button id="download-manifest-btn" type="button"
+              class="px-5 py-2.5 rounded-full bg-white text-[#032746] hover:bg-gray-100 text-xs font-bold transition-colors shadow-sm inline-flex items-center space-x-2">
+              <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+              <span>Download e-B/L Summary</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Split Layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- Left (7 cols): Nautical Route Map + Progress + Telemetry Grid -->
+        <div class="lg:col-span-7 space-y-6">
+
+          <!-- Route Corridor Card -->
+          <div class="bg-[#F4F5F6] rounded-3xl border border-gray-200 p-6 sm:p-7 space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <div class="text-[11px] font-mono text-gray-400 uppercase">Origin Port</div>
+                <div id="detail-origin" class="text-base sm:text-lg font-extrabold text-[#032746]">Port of Shanghai (CNSHG)</div>
+                <div id="detail-departure" class="text-xs font-mono text-gray-500 mt-0.5">ETD: Nov 04, 2026 • 08:30 CST</div>
+              </div>
+
+              <div class="hidden sm:flex items-center justify-center px-4">
+                <div class="w-10 h-10 rounded-full bg-white border border-gray-200 flex items-center justify-center text-[#06345B] shadow-sm">
+                  <i data-lucide="ship" class="w-5 h-5"></i>
+                </div>
+              </div>
+
+              <div class="sm:text-right">
+                <div class="text-[11px] font-mono text-gray-400 uppercase">Destination Port</div>
+                <div id="detail-dest" class="text-base sm:text-lg font-extrabold text-[#032746]">Port of Rotterdam (NLRTM)</div>
+                <div id="detail-eta" class="text-xs font-mono text-emerald-700 font-semibold mt-0.5">ETA: Nov 22, 2026 • 14:00 CET</div>
+              </div>
+            </div>
+
+            <!-- Interactive SVG Maritime Corridor Visualizer -->
+            <div class="bg-[#032746] rounded-2xl p-5 sm:p-6 relative overflow-hidden border border-[#06345B]">
+              <div class="flex items-center justify-between text-[11px] font-mono text-blue-300/80 mb-3">
+                <span>MARITIME CORRIDOR TELEMETRY</span>
+                <span id="detail-progress-label" class="text-white font-bold">68% COMPLETED</span>
+              </div>
+
+              <svg viewBox="0 0 600 130" class="w-full h-28 sm:h-32 overflow-visible" aria-label="Maritime voyage route visualization">
+                <!-- Subtle Grid -->
+                <line x1="0" y1="32" x2="600" y2="32" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+                <line x1="0" y1="65" x2="600" y2="65" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+                <line x1="0" y1="98" x2="600" y2="98" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+                <line x1="150" y1="0" x2="150" y2="130" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+                <line x1="300" y1="0" x2="300" y2="130" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+                <line x1="450" y1="0" x2="450" y2="130" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+
+                <!-- Planned Sea Arc -->
+                <path id="svg-route-base" d="M 45 92 Q 300 10 555 92" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="2.5" class="nautical-route-line"/>
+
+                <!-- Completed Arc -->
+                <path id="svg-route-completed" d="M 45 92 Q 300 10 555 92" fill="none" stroke="#0084FF" stroke-width="3.5" stroke-linecap="round"/>
+
+                <!-- Origin Dot -->
+                <circle cx="45" cy="92" r="6" fill="#FFFFFF" stroke="#0084FF" stroke-width="3"/>
+                <text id="svg-origin-code" x="45" y="116" text-anchor="middle" fill="rgba(255,255,255,0.85)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">CNSHG</text>
+
+                <!-- Destination Dot -->
+                <circle cx="555" cy="92" r="6" fill="#032746" stroke="#34D399" stroke-width="3"/>
+                <text id="svg-dest-code" x="555" y="116" text-anchor="middle" fill="rgba(255,255,255,0.85)" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">NLRTM</text>
+
+                <!-- Live Vessel Marker -->
+                <g id="svg-vessel-marker" transform="translate(300, 51)">
+                  <circle r="14" fill="rgba(0, 132, 255, 0.25)"/>
+                  <circle r="7" fill="#0084FF" stroke="#FFFFFF" stroke-width="2.5"/>
+                </g>
+              </svg>
+
+              <!-- Progress Bar -->
+              <div class="w-full bg-white/15 rounded-full h-2 mt-2 overflow-hidden">
+                <div id="detail-progress-bar" class="bg-[#0084FF] h-2 rounded-full transition-all duration-700" style="width: 68%;"></div>
+              </div>
+
+              <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-white/80">
+                <span>STATUS: <strong id="detail-status" class="text-white">In Transit — Indian Ocean Corridor</strong></span>
+                <span id="detail-coords" class="text-blue-300">12° 04' 18" N, 64° 32' 09" E</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Real-Time IoT Sensor Metrics -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+            <div class="p-5 rounded-2xl bg-white border border-gray-200 shadow-editorial">
+              <div class="flex items-center justify-between text-gray-400 mb-2">
+                <span class="text-[11px] font-mono uppercase">Vessel Speed</span>
+                <i data-lucide="gauge" class="w-4 h-4 text-[#06345B]"></i>
+              </div>
+              <div id="detail-speed" class="text-lg font-extrabold text-[#032746] font-mono">21.4 knots</div>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-white border border-gray-200 shadow-editorial">
+              <div class="flex items-center justify-between text-gray-400 mb-2">
+                <span class="text-[11px] font-mono uppercase">Heading</span>
+                <i data-lucide="compass" class="w-4 h-4 text-[#06345B]"></i>
+              </div>
+              <div id="detail-heading" class="text-lg font-extrabold text-[#032746] font-mono">268° WSW</div>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-white border border-gray-200 shadow-editorial">
+              <div class="flex items-center justify-between text-gray-400 mb-2">
+                <span class="text-[11px] font-mono uppercase">Sensor Temp</span>
+                <i data-lucide="thermometer" class="w-4 h-4 text-emerald-600"></i>
+              </div>
+              <div id="detail-temp" class="text-base font-extrabold text-emerald-700 font-mono">+4.2°C</div>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-white border border-gray-200 shadow-editorial">
+              <div class="flex items-center justify-between text-gray-400 mb-2">
+                <span class="text-[11px] font-mono uppercase">e-Seal ID</span>
+                <i data-lucide="lock" class="w-4 h-4 text-[#06345B]"></i>
+              </div>
+              <div id="detail-seal" class="text-sm sm:text-base font-bold text-[#032746] font-mono truncate">HSL-SL-908122-A</div>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-white border border-gray-200 shadow-editorial">
+              <div class="flex items-center justify-between text-gray-400 mb-2">
+                <span class="text-[11px] font-mono uppercase">Humidity</span>
+                <i data-lucide="droplets" class="w-4 h-4 text-[#0084FF]"></i>
+              </div>
+              <div id="detail-humidity" class="text-lg font-extrabold text-[#032746] font-mono">48% RH</div>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-white border border-gray-200 shadow-editorial">
+              <div class="flex items-center justify-between text-gray-400 mb-2">
+                <span class="text-[11px] font-mono uppercase">Last Ping</span>
+                <i data-lucide="satellite" class="w-4 h-4 text-emerald-600"></i>
+              </div>
+              <div id="detail-last-ping" class="text-sm sm:text-base font-bold text-emerald-700 font-mono">Just Now • AIS</div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right (5 cols): Checkpoint Milestones Timeline -->
+        <div class="lg:col-span-5 bg-white rounded-3xl border border-gray-200 p-6 sm:p-8 shadow-editorial-card space-y-6">
+          <div class="flex items-center justify-between pb-4 border-b border-gray-100">
+            <div>
+              <span class="text-xs font-mono font-bold text-[#0084FF] uppercase tracking-wider">LOGBOOK EVENTS</span>
+              <h3 class="text-xl font-extrabold text-[#032746] mt-0.5">Voyage Checkpoint Milestones</h3>
+            </div>
+            <span class="w-9 h-9 rounded-xl bg-[#F4F5F6] flex items-center justify-center text-[#06345B]">
+              <i data-lucide="route" class="w-4 h-4"></i>
+            </span>
+          </div>
+
+          <div id="detail-milestones" class="space-y-1">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="pt-4 border-t border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <span class="text-xs text-gray-500">Butuh bantuan manifest atau jadwal sandar?</span>
+            <a href="https://wa.me/6281805886644" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center justify-center space-x-2 px-4 py-2 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors">
+              <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+              <span>WhatsApp Ops Desk</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ====================================================================
+       SECTION 4 — LIVE MONITORED SHIPMENTS TABLE
+       ==================================================================== -->
+  <section class="py-12 sm:py-16 px-6 sm:px-10 lg:px-16 bg-[#F4F5F6] border-t border-gray-200/80">
+    <div class="max-w-[1400px] mx-auto space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-mono font-bold text-[#06345B] uppercase tracking-wider">ACTIVE FLEET FEED</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#032746] mt-1">Featured Monitored Shipments</h2>
+        </div>
+        <p class="text-xs sm:text-sm text-gray-500">Klik baris mana saja untuk menampilkan telemetri langsung di atas.</p>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-gray-200 shadow-editorial-card overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-gray-50/90 border-b border-gray-200 text-[11px] font-mono uppercase tracking-wider text-gray-500">
+                <th class="py-4 px-6">Container No.</th>
+                <th class="py-4 px-6">Vessel &amp; Voyage</th>
+                <th class="py-4 px-6">Corridor</th>
+                <th class="py-4 px-6">Status</th>
+                <th class="py-4 px-6">Progress</th>
+                <th class="py-4 px-6 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="shipments-table-body" class="divide-y divide-gray-100 text-sm">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ====================================================================
+       SECTION 5 — FOOTER
+       ==================================================================== -->
+  <footer class="bg-[#032746] text-white border-t border-white/10 pt-16 pb-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto space-y-12">
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-12 pb-12 border-b border-white/10">
+
+        <div class="lg:col-span-2 space-y-4">
+          <a href="index.html" class="inline-block">
+            <img src="Assets/logo-white.png" alt="HANSAI SHIPPING LINE White Logo" class="h-10 w-auto object-contain">
+          </a>
+
+          <p class="text-white/70 text-sm leading-relaxed max-w-sm">
+            HANSAI SHIPPING LINE is an international container carrier and integrated logistics corporation delivering
+            global ocean freight, smart warehousing, and resilient supply chain management.
+          </p>
+
+          <div class="text-xs text-white/50 font-mono space-y-1 pt-2">
+            <div>IMO CERTIFIED CARRIER • REGISTRATION 9821422</div>
+            <div>BIMCO MEMBER • ISO 9001:2015 &amp; ISO 14001 CERTIFIED</div>
+          </div>
+
+          <div class="flex items-center space-x-3 pt-3">
+            <a href="#" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors" aria-label="LinkedIn">
+              <i data-lucide="linkedin" class="w-4 h-4"></i>
+            </a>
+            <a href="#" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors" aria-label="Twitter">
+              <i data-lucide="twitter" class="w-4 h-4"></i>
+            </a>
+            <a href="#" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors" aria-label="Facebook">
+              <i data-lucide="facebook" class="w-4 h-4"></i>
+            </a>
+            <a href="#" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors" aria-label="YouTube">
+              <i data-lucide="youtube" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <h4 class="text-xs font-mono font-bold uppercase tracking-wider text-white">Quick Links</h4>
+          <ul class="space-y-2 text-sm text-white/70">
+            <li><a href="index.html#about" class="hover:text-white transition-colors">About Us</a></li>
+            <li><a href="leadership.html" class="hover:text-white transition-colors">Leadership Team</a></li>
+            <li><a href="tracking.html" class="text-blue-400 font-semibold hover:text-white transition-colors">Real-Time Tracking</a></li>
+            <li><a href="clients.html" class="hover:text-white transition-colors">HANSAI Clients</a></li>
+            <li><a href="gallery.html" class="hover:text-white transition-colors">Operations Gallery</a></li>
+            <li><a href="signin.html" class="hover:text-white transition-colors flex items-center space-x-1.5"><i data-lucide="log-in" class="w-3.5 h-3.5 text-blue-400"></i><span>Client Portal / Sign In</span></a></li>
+            <li><a href="signup.html" class="hover:text-white transition-colors flex items-center space-x-1.5"><i data-lucide="user-plus" class="w-3.5 h-3.5 text-blue-400"></i><span>Create Account</span></a></li>
+          </ul>
+        </div>
+
+        <div class="space-y-3">
+          <h4 class="text-xs font-mono font-bold uppercase tracking-wider text-white">Our Services</h4>
+          <ul class="space-y-2 text-sm text-white/70">
+            <li><a href="index.html#services" class="hover:text-white transition-colors">International Ocean Shipping</a></li>
+            <li><a href="index.html#services" class="hover:text-white transition-colors">Warehousing &amp; Distribution</a></li>
+            <li><a href="index.html#services" class="hover:text-white transition-colors">Freight Forwarding</a></li>
+            <li><a href="index.html#services" class="hover:text-white transition-colors">Supply Chain Management</a></li>
+            <li><a href="index.html#services" class="hover:text-white transition-colors">Customs Clearance</a></li>
+            <li><a href="index.html#services" class="hover:text-white transition-colors">Reefer Cold Chain Logistics</a></li>
+          </ul>
+        </div>
+
+        <div class="space-y-3">
+          <h4 class="text-xs font-mono font-bold uppercase tracking-wider text-white">Contact &amp; Support</h4>
+          <div class="space-y-2 text-sm text-white/70">
+            <p><strong class="text-white">Commercial &amp; Operations:</strong><br> <a href="mailto:hansaiocean@gmail.com" class="hover:text-white transition-colors">hansaiocean@gmail.com</a></p>
+            <p><strong class="text-white">Rate Quotes:</strong><br> <a href="mailto:booking@hansailine.com" class="hover:text-white transition-colors">booking@hansailine.com</a></p>
+            <p><strong class="text-white">24/7 Maritime Hotline:</strong><br> <a href="tel:+6281805886644" class="hover:text-white transition-colors">+62 818 0588 6644</a></p>
+            <p><strong class="text-white">Global Headquarters:</strong><br> Jakarta, Indonesia</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between text-xs text-white/50 space-y-4 sm:space-y-0">
+        <div>
+          © 2026 HANSAI SHIPPING LINE. All rights reserved. "Global Reach. Reliable Shipping. Intelligent Logistics."
+        </div>
+        <div class="flex items-center space-x-6 font-mono text-[11px]">
+          <a href="#" class="hover:text-white transition-colors">Terms of Carriage</a>
+          <a href="#" class="hover:text-white transition-colors">Bill of Lading Terms</a>
+          <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-6 right-6 z-50 space-y-2"></div>
+
+  <script>
+    lucide.createIcons();
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenuClose = document.getElementById('mobile-menu-close');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileDrawer = document.querySelector('.mobile-menu-drawer');
+
+    function openMobileMenu() {
+      mobileMenu.classList.remove('hidden');
+      setTimeout(() => {
+        mobileMenu.classList.remove('opacity-0');
+        mobileDrawer.classList.remove('translate-x-full');
+      }, 10);
+    }
+
+    function closeMobileMenu() {
+      mobileMenu.classList.add('opacity-0');
+      mobileDrawer.classList.add('translate-x-full');
+      setTimeout(() => {
+        mobileMenu.classList.add('hidden');
+      }, 300);
+    }
+
+    if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', openMobileMenu);
+    if (mobileMenuClose) mobileMenuClose.addEventListener('click', closeMobileMenu);
+    if (mobileMenu) {
+      mobileMenu.addEventListener('click', (e) => {
+        if (e.target === mobileMenu) closeMobileMenu();
+      });
+    }
+
+    // Active Shipments Registry
+    const trackedShipments = {
+      'HNSU-849201-9': {
+        containerNo: 'HNSU-849201-9',
+        spec: '40FT HIGH CUBE (45G1)',
+        vessel: 'HANSAI PACIFIC STAR • Voyage HP-0428W',
+        origin: 'Port of Shanghai (CNSHG)',
+        originCode: 'CNSHG',
+        destination: 'Port of Rotterdam (NLRTM)',
+        destCode: 'NLRTM',
+        status: 'In Transit — Indian Ocean Corridor',
+        badge: 'ON TRACK • LIVE TELEMETRY',
+        progressPercent: 68,
+        speed: '21.4 knots',
+        heading: '268° WSW',
+        coordinates: '12° 04\' 18" N, 64° 32\' 09" E',
+        temperature: '+4.2°C (Controlled)',
+        humidity: '48% RH',
+        eta: 'Nov 22, 2026 • 14:00 CET',
+        departureDate: 'Nov 04, 2026 • 08:30 CST',
+        sealNumber: 'HSL-SL-908122-A',
+        commodity: 'Precision High-Tech Equipment & Industrial Components',
+        milestones: [
+          { step: 'Gate-in Origin Terminal (Yangshan Deepwater Port Phase IV)', date: 'Nov 02, 2026', done: true },
+          { step: 'Vessel Loaded & Ocean B/L Manifest Released', date: 'Nov 04, 2026', done: true },
+          { step: 'Transshipment Passage — Singapore Strait', date: 'Nov 10, 2026', done: true },
+          { step: 'Voyage Ocean Passage (Indian Ocean Corridor)', date: 'Nov 13, 2026', done: true, current: true },
+          { step: 'Suez Canal Transit Corridor Entry Convoy', date: 'Nov 16, 2026', done: false },
+          { step: 'Berth Arrival & Discharge — Rotterdam APM Terminal', date: 'Nov 22, 2026', done: false }
+        ]
+      },
+      'HSIL-482103-4': {
+        containerNo: 'HSIL-482103-4',
+        spec: '40FT HIGH CUBE (45G1)',
+        vessel: 'HANSAI EXPRESS • Voyage HE-0214S',
+        origin: 'Tanjung Priok Port, Jakarta (IDJKT)',
+        originCode: 'IDJKT',
+        destination: 'PSA Singapore Mega Terminal (SGSIN)',
+        destCode: 'SGSIN',
+        status: 'In Transit — Java Sea / Bangka Strait',
+        badge: 'ON TRACK • EXPRESS LINER',
+        progressPercent: 52,
+        speed: '20.6 knots',
+        heading: '334° NNW',
+        coordinates: '02° 14\' 09" S, 105° 48\' 22" E',
+        temperature: '+24.1°C Ambient Dry',
+        humidity: '55% RH',
+        eta: 'Dec 11, 2026 • 09:00 SGT',
+        departureDate: 'Dec 09, 2026 • 18:00 WIB',
+        sealNumber: 'HSL-ID-482103-X',
+        commodity: 'Palletized Consumer Goods & Export Manufactured Cargo',
+        milestones: [
+          { step: 'Stuffing & Electronic Seal Verification — HANSAI Supply Depot', date: 'Dec 08, 2026', done: true },
+          { step: 'Gate-In & STS Gantry Loading — JICT Tanjung Priok', date: 'Dec 09, 2026', done: true },
+          { step: 'Java Sea & Bangka Strait Passage', date: 'Dec 10, 2026', done: true, current: true },
+          { step: 'Singapore Strait Pilot Boarding', date: 'Dec 10, 2026', done: false },
+          { step: 'Discharge & Customs Release — PSA Tuas Terminal', date: 'Dec 11, 2026', done: false }
+        ]
+      },
+      'HNSU-339102-4': {
+        containerNo: 'HNSU-339102-4',
+        spec: '40FT REEFER COLD-CHAIN (45R1)',
+        vessel: 'HANSAI HORIZON • Voyage HH-1092E',
+        origin: 'Port of Singapore (SGSIN)',
+        originCode: 'SGSIN',
+        destination: 'Port of Los Angeles (USLAX)',
+        destCode: 'USLAX',
+        status: 'Arrived at Berth — Pier 400',
+        badge: 'COMPLETED • DISCHARGED',
+        progressPercent: 100,
+        speed: '0.0 knots',
+        heading: 'Moored at Berth',
+        coordinates: '33° 43\' 22" N, 118° 14\' 35" W',
+        temperature: '-20.5°C (Cold Chain)',
+        humidity: '42% RH',
+        eta: 'Discharged • Nov 12, 2026',
+        departureDate: 'Oct 28, 2026 • 19:15 SGT',
+        sealNumber: 'HSL-RF-441098-C',
+        commodity: 'Pharmaceutical Cold Chain Vaccines & Biologics',
+        milestones: [
+          { step: 'Pre-Trip Inspection & Reefer Pre-Cooling to -20°C', date: 'Oct 26, 2026', done: true },
+          { step: 'Loaded Aboard HANSAI HORIZON (PSA Tuas Mega Port)', date: 'Oct 28, 2026', done: true },
+          { step: 'Trans-Pacific Ocean Transit (Great Circle Route)', date: 'Nov 06, 2026', done: true },
+          { step: 'Pilot Boarding & San Pedro Bay Berth Approach', date: 'Nov 11, 2026', done: true },
+          { step: 'Discharged & Custom Cleared at Pier 400 Berth 404', date: 'Nov 12, 2026', done: true, current: true }
+        ]
+      },
+      'HNSU-551092-7': {
+        containerNo: 'HNSU-551092-7',
+        spec: '40FT FLAT RACK / HEAVY LIFT',
+        vessel: 'HANSAI ENTERPRISE • Voyage HE-0771S',
+        origin: 'Port of Busan (KRPUS)',
+        originCode: 'KRPUS',
+        destination: 'Jebel Ali Port, Dubai (AEJEA)',
+        destCode: 'AEJEA',
+        status: 'Departed Terminal — South China Sea Corridor',
+        badge: 'DEPARTED • IN TRANSIT',
+        progressPercent: 28,
+        speed: '20.1 knots',
+        heading: '215° SW',
+        coordinates: '18° 22\' 40" N, 114° 10\' 55" E',
+        temperature: 'Ambient Dry (Heavy Machinery)',
+        humidity: '52% RH',
+        eta: 'Nov 27, 2026 • 06:00 GST',
+        departureDate: 'Nov 10, 2026 • 16:40 KST',
+        sealNumber: 'HSL-HM-219483-B',
+        commodity: 'Heavy Mining & Industrial Fabrication Assemblies',
+        milestones: [
+          { step: 'Cargo Staging & Heavy-Lift Lashing Certification', date: 'Nov 08, 2026', done: true },
+          { step: 'Vessel Berthing & Gantry Stowage (Busan New Port)', date: 'Nov 10, 2026', done: true },
+          { step: 'South China Sea Coastal Transit', date: 'Nov 13, 2026', done: true, current: true },
+          { step: 'Bunkering & Cargo Inspection (Singapore Roads)', date: 'Nov 17, 2026', done: false },
+          { step: 'Arabian Sea Passage & Gulf of Oman', date: 'Nov 24, 2026', done: false },
+          { step: 'Berth Arrival & Terminal Release (Jebel Ali Terminal 2)', date: 'Nov 27, 2026', done: false }
+        ]
+      }
+    };
+
+    // Deterministic fallback for custom entered tracking numbers
+    function buildDeterministicShipment(id) {
+      let hash = 0;
+      for (let i = 0; i < id.length; i++) {
+        hash = ((hash << 5) - hash) + id.charCodeAt(i);
+        hash |= 0;
+      }
+      const absHash = Math.abs(hash);
+      const pct = 25 + (absHash % 66);
+      const vessels = ['HANSAI EXPRESS 2', 'HANSAI EXPRESS 3', 'HANSAI EXPRESS 4', 'HANSAI ATLANTIC VOYAGER'];
+      const vessel = vessels[absHash % vessels.length];
+
+      return {
+        containerNo: id,
+        spec: '40FT HIGH CUBE (45G1)',
+        vessel: `${vessel} • Voyage HV-${100 + (absHash % 899)}X`,
+        origin: 'Port of Singapore (SGSIN)',
+        originCode: 'SGSIN',
+        destination: 'Port of Hamburg (DEHAM)',
+        destCode: 'DEHAM',
+        status: 'In Transit — Verified Satellite Telemetry',
+        badge: 'ON TRACK • LIVE TELEMETRY',
+        progressPercent: pct,
+        speed: `${(18.5 + (absHash % 32) / 10).toFixed(1)} knots`,
+        heading: `${240 + (absHash % 60)}° WNW`,
+        coordinates: `14° ${10 + (absHash % 45)}' 30" N, ${50 + (absHash % 40)}° 24' 12" E`,
+        temperature: '+3.8°C Controlled Ambient',
+        humidity: '49% RH',
+        eta: 'Dec 22, 2026 • 18:00 CET',
+        departureDate: 'Dec 04, 2026 • 11:20 SGT',
+        sealNumber: `HSL-VS-${100000 + (absHash % 899999)}`,
+        commodity: 'Commercial Containerized Merchandise (FCL 40HC)',
+        milestones: [
+          { step: 'Origin Berth Loading & Export Manifest Verified', date: 'Dec 03, 2026', done: true },
+          { step: 'Vessel Unmoored & Ocean Passage Commencement', date: 'Dec 04, 2026', done: true },
+          { step: 'Satellite AIS Waypoint Lock & Route Verification', date: 'Dec 10, 2026', done: true, current: true },
+          { step: 'Strait Corridor Transit', date: 'Dec 16, 2026', done: false },
+          { step: 'Destination Terminal Berthing & Release (DEHAM)', date: 'Dec 22, 2026', done: false }
+        ]
+      };
+    }
+
+    let currentTrackedId = 'HNSU-849201-9';
+
+    function updateRouteSvg(progressPercent, originCode, destCode) {
+      const completedPath = document.getElementById('svg-route-completed');
+      const vesselMarker = document.getElementById('svg-vessel-marker');
+      const originText = document.getElementById('svg-origin-code');
+      const destText = document.getElementById('svg-dest-code');
+
+      if (originText) originText.textContent = originCode;
+      if (destText) destText.textContent = destCode;
+
+      if (completedPath && typeof completedPath.getTotalLength === 'function') {
+        const len = completedPath.getTotalLength();
+        const ratio = Math.max(0, Math.min(1, progressPercent / 100));
+        completedPath.style.strokeDasharray = `${len}`;
+        completedPath.style.strokeDashoffset = `${len * (1 - ratio)}`;
+
+        const pt = completedPath.getPointAtLength(len * ratio);
+        if (vesselMarker && pt) {
+          vesselMarker.setAttribute('transform', `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)})`);
+        }
+      }
+    }
+
+    function renderShipmentDetails(id) {
+      const cleanId = (id || 'HNSU-849201-9').trim().toUpperCase();
+      currentTrackedId = cleanId;
+      const data = trackedShipments[cleanId] || buildDeterministicShipment(cleanId);
+
+      document.getElementById('detail-status-badge').textContent = data.badge;
+      document.getElementById('detail-container-spec').textContent = data.spec;
+      document.getElementById('detail-container-no').textContent = data.containerNo;
+      document.getElementById('detail-vessel').textContent = data.vessel;
+      document.getElementById('detail-commodity').textContent = data.commodity;
+      document.getElementById('detail-origin').textContent = data.origin;
+      document.getElementById('detail-departure').textContent = `ETD: ${data.departureDate}`;
+      document.getElementById('detail-dest').textContent = data.destination;
+      document.getElementById('detail-eta').textContent = `ETA: ${data.eta}`;
+      document.getElementById('detail-progress-label').textContent = `${data.progressPercent}% COMPLETED`;
+      document.getElementById('detail-progress-bar').style.width = `${data.progressPercent}%`;
+      document.getElementById('detail-status').textContent = data.status;
+      document.getElementById('detail-coords').textContent = data.coordinates;
+      document.getElementById('detail-speed').textContent = data.speed;
+      document.getElementById('detail-heading').textContent = data.heading;
+      document.getElementById('detail-temp').textContent = data.temperature;
+      document.getElementById('detail-seal').textContent = data.sealNumber;
+      document.getElementById('detail-humidity').textContent = data.humidity;
+
+      updateRouteSvg(data.progressPercent, data.originCode, data.destCode);
+
+      const milestonesEl = document.getElementById('detail-milestones');
+      milestonesEl.innerHTML = data.milestones.map((m) => `
+        <div class="flex items-start space-x-3.5 relative pb-5 last:pb-0">
+          <div class="flex flex-col items-center">
+            <div class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-semibold ${
+              m.done
+                ? 'bg-[#06345B] text-white shadow-sm'
+                : 'bg-gray-100 text-gray-400 border border-gray-300'
+            }">
+              ${m.done ? '✓' : '•'}
+            </div>
+            <div class="w-0.5 bg-gray-200 h-full mt-1 last:hidden"></div>
+          </div>
+          <div class="flex-1 pt-0.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <p class="text-sm font-semibold ${m.current ? 'text-[#06345B]' : m.done ? 'text-gray-900' : 'text-gray-400'}">
+                ${m.step}
+                ${m.current ? '<span class="ml-2 inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-blue-50 text-[#0084FF] border border-blue-200">LIVE POSITION</span>' : ''}
+              </p>
+              <span class="text-xs text-gray-400 font-mono">${m.date}</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      document.querySelectorAll('.sample-pill').forEach((pill) => {
+        pill.classList.toggle('active', pill.getAttribute('data-track-id') === cleanId);
+      });
+
+      const inputEl = document.getElementById('tracking-input');
+      if (inputEl && document.activeElement !== inputEl) {
+        inputEl.value = cleanId;
+      }
+
+      renderShipmentsTable();
+    }
+
+    function renderShipmentsTable() {
+      const tbody = document.getElementById('shipments-table-body');
+      if (!tbody) return;
+
+      tbody.innerHTML = Object.values(trackedShipments).map((item) => {
+        const isSelected = item.containerNo === currentTrackedId;
+        const badgeColor = item.progressPercent === 100
+          ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+          : 'bg-blue-50 text-[#06345B] border-blue-200';
+
+        return `
+          <tr class="${isSelected ? 'bg-blue-50/40' : 'hover:bg-gray-50'} transition-colors cursor-pointer" data-row-track="${item.containerNo}">
+            <td class="py-4 px-6 font-mono font-bold text-[#032746]">${item.containerNo}</td>
+            <td class="py-4 px-6 text-gray-700">${item.vessel}</td>
+            <td class="py-4 px-6 text-gray-600 font-mono text-xs">${item.originCode} → ${item.destCode}</td>
+            <td class="py-4 px-6">
+              <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium border ${badgeColor}">
+                ${item.status}
+              </span>
+            </td>
+            <td class="py-4 px-6">
+              <div class="flex items-center space-x-2">
+                <div class="w-24 bg-gray-200 rounded-full h-1.5 overflow-hidden">
+                  <div class="bg-[#06345B] h-1.5 rounded-full" style="width: ${item.progressPercent}%;"></div>
+                </div>
+                <span class="text-xs font-mono font-semibold text-gray-600">${item.progressPercent}%</span>
+              </div>
+            </td>
+            <td class="py-4 px-6 text-right">
+              <button type="button" class="text-xs font-semibold text-[#06345B] hover:text-[#0084FF]">
+                ${isSelected ? 'Viewing' : 'Inspect →'}
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      tbody.querySelectorAll('[data-row-track]').forEach((row) => {
+        row.addEventListener('click', () => {
+          const targetId = row.getAttribute('data-row-track');
+          renderShipmentDetails(targetId);
+          window.scrollTo({ top: 180, behavior: 'smooth' });
+        });
+      });
+    }
+
+    function showToast(msg) {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'bg-[#032746] text-white text-xs font-medium px-4 py-3 rounded-xl shadow-xl border border-white/10 flex items-center space-x-2';
+      el.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span><span>${msg}</span>`;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 3200);
+    }
+
+    // Form submit
+    document.getElementById('tracking-search-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = document.getElementById('tracking-input').value;
+      if (!val.trim()) {
+        showToast('Masukkan nomor kontainer atau B/L terlebih dahulu');
+        return;
+      }
+      renderShipmentDetails(val);
+      showToast(`Live telemetry updated for ${val.trim().toUpperCase()}`);
+    });
+
+    // Quick sample pills
+    document.querySelectorAll('.sample-pill').forEach((pill) => {
+      pill.addEventListener('click', () => {
+        const id = pill.getAttribute('data-track-id');
+        renderShipmentDetails(id);
+      });
+    });
+
+    // Copy link
+    document.getElementById('copy-link-btn').addEventListener('click', async () => {
+      const url = `${window.location.origin}${window.location.pathname}?id=${encodeURIComponent(currentTrackedId)}`;
+      try {
+        await navigator.clipboard.writeText(url);
+        showToast(`Tracking link copied: ${currentTrackedId}`);
+      } catch {
+        showToast(`Tracking URL ready: ?id=${currentTrackedId}`);
+      }
+    });
+
+    // Manifest summary action
+    document.getElementById('download-manifest-btn').addEventListener('click', () => {
+      showToast(`Verified e-B/L Manifest generated for ${currentTrackedId}`);
+    });
+
+    // Check URL ?id=... query parameter on load
+    const params = new URLSearchParams(window.location.search);
+    const initialId = params.get('id') || 'HNSU-849201-9';
+    renderShipmentDetails(initialId);
+  </script>
+
+</body>
+
+</html>
