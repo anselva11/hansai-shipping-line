@@ -809,10 +809,37 @@
           scrollWheelZoom: false
         }).setView([15, 60], 2);
 
-        L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-          attribution: '&copy; OpenStreetMap &copy; CARTO',
+        const oceanLayer = L.layerGroup([
+          L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Base/MapServer/tile/{z}/{y}/{x}', {
+            attribution: 'Tiles &copy; Esri &mdash; GEBCO, NOAA, Garmin',
+            maxZoom: 13
+          }),
+          L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Reference/MapServer/tile/{z}/{y}/{x}', {
+            maxZoom: 13
+          })
+        ]);
+
+        const osmLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          attribution: '&copy; OpenStreetMap contributors',
           maxZoom: 18
-        }).addTo(worldMap);
+        });
+
+        const satelliteLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+          attribution: 'Tiles &copy; Esri &mdash; Source: Esri, Maxar, Earthstar Geographics',
+          maxZoom: 18
+        });
+
+        oceanLayer.addTo(worldMap);
+
+        L.control.layers(
+          {
+            'Ocean Map': oceanLayer,
+            'Street Map': osmLayer,
+            'Satellite': satelliteLayer
+          },
+          null,
+          { position: 'topright' }
+        ).addTo(worldMap);
 
         routeLayerGroup = L.layerGroup().addTo(worldMap);
       }
